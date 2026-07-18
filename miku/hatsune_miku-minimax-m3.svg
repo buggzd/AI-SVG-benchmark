@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- 背景渐变定义 -->
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a2a4a"/>
+      <stop offset="60%" stop-color="#0a1530"/>
+      <stop offset="100%" stop-color="#050a1a"/>
+    </radialGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5BE5D8"/>
+      <stop offset="50%" stop-color="#39C5BB"/>
+      <stop offset="100%" stop-color="#1F8A85"/>
+    </linearGradient>
+    <linearGradient id="hairGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39C5BB"/>
+      <stop offset="100%" stop-color="#2BA8A0"/>
+    </linearGradient>
+    <linearGradient id="outfitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2C3E50"/>
+      <stop offset="100%" stop-color="#1A2530"/>
+    </linearGradient>
+    <linearGradient id="skirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A4A5C"/>
+      <stop offset="50%" stop-color="#2C3E50"/>
+      <stop offset="100%" stop-color="#1A2530"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B9D"/>
+      <stop offset="100%" stop-color="#C7386B"/>
+    </linearGradient>
+    <linearGradient id="tieGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39C5BB"/>
+      <stop offset="100%" stop-color="#1F8A85"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#39C5BB" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#39C5BB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="1000" fill="url(#bgGrad)"/>
+
+  <!-- 背景装饰星点 -->
+  <g opacity="0.6">
+    <circle cx="80" cy="120" r="1.5" fill="#fff"/>
+    <circle cx="150" cy="200" r="1" fill="#fff"/>
+    <circle cx="220" cy="80" r="1.2" fill="#fff"/>
+    <circle cx="600" cy="150" r="1.5" fill="#fff"/>
+    <circle cx="680" cy="100" r="1" fill="#fff"/>
+    <circle cx="720" cy="220" r="1.8" fill="#fff"/>
+    <circle cx="50" cy="350" r="1" fill="#fff"/>
+    <circle cx="750" cy="400" r="1.3" fill="#fff"/>
+    <circle cx="120" cy="500" r="1" fill="#fff"/>
+    <circle cx="100" cy="700" r="1.5" fill="#fff"/>
+    <circle cx="700" cy="650" r="1.2" fill="#fff"/>
+    <circle cx="730" cy="800" r="1" fill="#fff"/>
+    <circle cx="60" cy="850" r="1.4" fill="#fff"/>
+    <circle cx="200" cy="900" r="1" fill="#fff"/>
+    <circle cx="650" cy="920" r="1.1" fill="#fff"/>
+  </g>
+
+  <!-- 远景装饰光晕 -->
+  <circle cx="400" cy="450" r="350" fill="url(#glowGrad)"/>
+
+  <!-- 背景六边形装饰元素 -->
+  <g opacity="0.15" fill="none" stroke="#39C5BB" stroke-width="1">
+    <polygon points="100,450 120,438 140,450 140,475 120,487 100,475"/>
+    <polygon points="680,500 700,488 720,500 720,525 700,537 680,525"/>
+    <polygon points="80,650 95,641 110,650 110,668 95,677 80,668"/>
+    <polygon points="710,750 725,741 740,750 740,768 725,777 710,768"/>
+  </g>
+
+  <!-- 背景动态线条 -->
+  <g opacity="0.3" stroke="#39C5BB" stroke-width="1.5" fill="none">
+    <path d="M 50 600 Q 150 580 250 600" stroke-dasharray="5,8"/>
+    <path d="M 550 700 Q 650 680 750 700" stroke-dasharray="5,8"/>
+    <path d="M 0 800 Q 100 780 200 800" stroke-dasharray="3,6"/>
+  </g>
+
+  <!-- 地面光晕 -->
+  <ellipse cx="400" cy="940" rx="280" ry="20" fill="#39C5BB" opacity="0.3"/>
+  <ellipse cx="400" cy="940" rx="180" ry="12" fill="#39C5BB" opacity="0.5"/>
+
+  <!-- 音符装饰(飘散) -->
+  <g fill="#5BE5D8" opacity="0.7">
+    <!-- 音符1 -->
+    <g transform="translate(120, 280)">
+      <ellipse cx="0" cy="20" rx="7" ry="5" transform="rotate(-20)"/>
+      <rect x="6" y="-5" width="2" height="22" transform="rotate(-20 6 0)"/>
+      <path d="M 8 -5 Q 25 0 22 15" stroke="#5BE5D8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 音符2 -->
+    <g transform="translate(650, 350)">
+      <ellipse cx="0" cy="18" rx="6" ry="4.5" transform="rotate(-20)"/>
+      <rect x="5" y="-3" width="2" height="20" transform="rotate(-20 5 0)"/>
+      <path d="M 7 -3 Q 22 2 20 14" stroke="#5BE5D8" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 音符3 -->
+    <g transform="translate(680, 580)">
+      <ellipse cx="0" cy="15" rx="5" ry="4"/>
+      <rect x="4" y="-5" width="1.8" height="18"/>
+    </g>
+  </g>
+
+  <!-- ============== 角色主体 ============== -->
+
+  <!-- 左双马尾后段(飘动效果) -->
+  <g>
+    <!-- 左后飘带 -->
+    <path d="M 280 320
+             Q 220 380 180 480
+             Q 150 580 160 680
+             Q 170 760 200 820
+             Q 220 840 240 830
+             Q 250 800 230 740
+             Q 215 660 235 580
+             Q 260 480 300 400
+             Z"
+          fill="url(#hairGrad2)" opacity="0.85"/>
+    <!-- 飘带高光 -->
+    <path d="M 285 340
+             Q 240 400 215 480
+             Q 195 560 200 650"
+          stroke="#5BE5D8" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 右双马尾后段(大幅飘动) -->
+  <g>
+    <!-- 右后飘带 - 大幅飘起 -->
+    <path d="M 520 320
+             Q 590 340 640 380
+             Q 700 430 720 520
+             Q 730 620 700 720
+             Q 670 800 620 850
+             Q 580 870 560 850
+             Q 555 820 580 770
+             Q 620 700 630 620
+             Q 635 530 595 460
+             Q 560 400 510 380
+             Z"
+          fill="url(#hairGrad2)" opacity="0.85"/>
+    <!-- 飘带高光 -->
+    <path d="M 530 340
+             Q 600 370 650 430
+             Q 690 500 695 600"
+          stroke="#5BE5D8" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 裙摆飘动(后方) -->
+  <g>
+    <path d="M 280 720
+             Q 350 700 400 720
+             Q 450 700 520 720
+             Q 540 750 530 800
+             Q 500 830 400 820
+             Q 300 830 270 800
+             Q 260 750 280 720 Z"
+          fill="url(#skirtGrad)" opacity="0.7"/>
+  </g>
+
+  <!-- 左腿 -->
+  <g>
+    <!-- 大腿 -->
+    <path d="M 340 780
+             Q 330 830 325 880
+             Q 322 920 328 940
+             L 360 940
+             Q 365 920 365 880
+             Q 368 830 370 790
+             Z"
+          fill="url(#outfitGrad)"/>
+    <!-- 长袜 -->
+    <path d="M 325 880
+             L 328 940
+             L 360 940
+             Q 365 920 365 880
+             Z"
+          fill="#1a2530"/>
+    <!-- 鞋 -->
+    <path d="M 320 935
+             L 322 950
+             Q 322 960 332 962
+             L 372 962
+             Q 380 962 380 952
+             L 378 938
+             Z"
+          fill="#0a0f1a"/>
+  </g>
+
+  <!-- 右腿(抬起,舞步) -->
+  <g>
+    <!-- 大腿 -->
+    <path d="M 440 780
+             Q 460 800 480 820
+             Q 500 830 510 825
+             Q 515 810 500 790
+             Q 480 770 460 760
+             Z"
+          fill="url(#outfitGrad)"/>
+    <!-- 小腿 -->
+    <path d="M 490 810
+             Q 515 820 525 850
+             Q 530 880 520 900
+             L 495 895
+             Q 490 870 485 845
+             Q 480 825 485 815
+             Z"
+          fill="url(#outfitGrad)"/>
+    <!-- 长袜 -->
+    <path d="M 495 850
+             Q 510 870 515 895
+             L 495 895
+             Q 490 870 485 850
+             Z"
+          fill="#1a2530"/>
+    <!-- 鞋 -->
+    <path d="M 490 885
+             L 515 895
+             L 528 905
+             Q 530 912 522 915
+             L 488 908
+             Q 482 905 482 898
+             Z"
+          fill="#0a0f1a"/>
+  </g>
+
+  <!-- 主裙摆(大幅飘起,舞动效果) -->
+  <g>
+    <!-- 后裙摆飘起 -->
+    <path d="M 280 680
+             Q 250 700 240 760
+             Q 235 820 250 870
+             Q 270 880 290 870
+             Q 280 820 290 770
+             Q 300 720 320 700
+             Z"
+          fill="#1A2530"/>
+    <!-- 右侧裙摆大幅飘起 -->
+    <path d="M 510 680
+             Q 580 690 640 720
+             Q 700 760 720 820
+             Q 720 860 700 880
+             Q 680 880 670 850
+             Q 640 810 590 780
+             Q 540 760 510 740
+             Z"
+          fill="#1A2530"/>
+    <!-- 主裙身 -->
+    <path d="M 290 660
+             Q 310 640 350 645
+             Q 380 650 400 660
+             Q 420 650 450 645
+             Q 490 640 510 660
+             Q 530 700 520 750
+             Q 510 780 480 790
+             Q 440 800 400 795
+             Q 360 800 320 790
+             Q 290 780 280 750
+             Q 270 700 290 660 Z"
+          fill="url(#skirtGrad)"/>
+    <!-- 裙摆装饰条纹 -->
+    <path d="M 295 730
+             Q 350 720 400 725
+             Q 450 720 505 730"
+          stroke="#5BE5D8" stroke-width="2" fill="none" opacity="0.7"/>
+    <path d="M 285 760
+             Q 350 750 400 755
+             Q 450 750 515 760"
+          stroke="#5BE5D8" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <!-- 裙摆飘动线条(右侧) -->
+    <path d="M 520 700
+             Q 580 720 640 760
+             Q 690 810 710 850"
+          stroke="#39C5BB" stroke-width="2" fill="none" opacity="0.6" stroke-linecap="round"/>
+    <!-- 裙摆飘动线条(左侧) -->
+    <path d="M 280 700
+             Q 260 740 255 800"
+          stroke="#39C5BB" stroke-width="2" fill="none" opacity="0.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 腰带装饰 -->
+  <g>
+    <rect x="320" y="615" width="160" height="20" rx="3" fill="#0a0f1a"/>
+    <rect x="395" y="615" width="10" height="20" fill="#39C5BB"/>
+    <!-- 腰带扣装饰 -->
+    <circle cx="400" cy="625" r="6" fill="none" stroke="#39C5BB" stroke-width="1.5"/>
+    <circle cx="400" cy="625" r="2" fill="#5BE5D8"/>
+  </g>
+
+  <!-- 身体躯干 -->
+  <g>
+    <!-- 腰腹 -->
+    <path d="M 340 560
+             Q 335 590 345 615
+             L 455 615
+             Q 465 590 460 560
+             Z"
+          fill="url(#outfitGrad)"/>
+    <!-- 上身(未来感夹克) -->
+    <path d="M 320 480
+             Q 310 520 320 560
+             L 480 560
+             Q 490 520 480 480
+             Q 470 460 450 455
+             L 350 455
+             Q 330 460 320 480 Z"
+          fill="url(#outfitGrad)"/>
+    <!-- 上身前襟分割 -->
+    <line x1="400" y1="460" x2="400" y2="560" stroke="#0a0f1a" stroke-width="1.5"/>
+    <!-- 上衣装饰条纹(科技感) -->
+    <path d="M 330 490 L 470 490" stroke="#39C5BB" stroke-width="1" opacity="0.6"/>
+    <path d="M 335 510 L 465 510" stroke="#5BE5D8" stroke-width="0.8" opacity="0.5"/>
+    <!-- 胸前装饰 -->
+    <circle cx="370" cy="500" r="3" fill="#39C5BB"/>
+    <circle cx="430" cy="500" r="3" fill="#39C5BB"/>
+    <rect x="365" y="520" width="70" height="2" fill="#39C5BB" opacity="0.5"/>
+  </g>
+
+  <!-- 领结/领带 -->
+  <g>
+    <path d="M 380 460
+             L 400 475
+             L 420 460
+             L 415 480
+             L 425 510
+             L 400 530
+             L 375 510
+             L 385 480 Z"
+          fill="url(#tieGrad)"/>
+    <line x1="400" y1="475" x2="400" y2="525" stroke="#1F8A85" stroke-width="1"/>
+  </g>
+
+  <!-- 左臂(向后伸展) -->
+  <g>
+    <!-- 上臂 -->
+    <path d="M 320 480
+             Q 290 490 270 520
+             Q 255 540 250 555
+             Q 255 560 265 558
+             Q 280 545 305 530
+             Q 325 515 335 500
+             Z"
+          fill="url(#outfitGrad)"/>
+    <!-- 前臂(向后) -->
+    <path d="M 260 545
+             Q 235 555 215 580
+             Q 205 595 210 605
+             Q 220 605 235 595
+             Q 255 580 270 565
+             Z"
+          fill="#2C3E50"/>
+    <!-- 手(向后) -->
+    <ellipse cx="208" cy="608" rx="10" ry="13" fill="#1a2530" transform="rotate(20 208 608)"/>
+  </g>
+
+  <!-- 右臂(向上抬起,舞动) -->
+  <g>
+    <!-- 上臂(上举) -->
+    <path d="M 470 470
+             Q 490 430 510 380
+             Q 525 340 535 310
+             Q 545 305 552 315
+             Q 555 345 545 385
+             Q 530 430 510 470
+             Z"
+          fill="url(#outfitGrad)"/>
+    <!-- 前臂(继续上举) -->
+    <path d="M 540 320
+             Q 555 270 565 220
+             Q 570 190 580 175
+             Q 590 175 590 195
+             Q 590 245 580 290
+             Q 570 320 555 340
+             Z"
+          fill="#2C3E50"/>
+    <!-- 手(向上) -->
+    <ellipse cx="582" cy="180" rx="9" ry="13" fill="#1a2530"/>
+    <!-- 袖口装饰 -->
+    <rect x="540" y="305" width="20" height="6" fill="#39C5BB" opacity="0.7" transform="rotate(-25 550 308)"/>
+  </g>
+
+  <!-- 颈部 -->
+  <path d="M 380 440 L 380 460 L 420 460 L 420 440 Z" fill="#1a2530"/>
+
+  <!-- 头部(剪影,无五官) -->
+  <g>
+    <!-- 头型 -->
+    <ellipse cx="400" cy="380" rx="70" ry="78" fill="url(#hairGrad)"/>
+    <!-- 头部左侧阴影(剪影立体感) -->
+    <path d="M 340 360
+             Q 335 410 350 445
+             Q 365 460 380 458
+             L 380 350
+             Z"
+          fill="#1F8A85" opacity="0.4"/>
+    <!-- 刘海(覆盖额头) -->
+    <path d="M 335 320
+             Q 350 290 400 285
+             Q 450 290 465 320
+             Q 470 350 460 365
+             Q 440 340 400 335
+             Q 360 340 340 365
+             Q 330 350 335 320 Z"
+          fill="url(#hairGrad)"/>
+    <!-- 刘海层次 -->
+    <path d="M 350 330
+             Q 380 320 400 325
+             Q 420 320 450 330
+             Q 440 345 420 345
+             Q 400 340 380 345
+             Q 360 345 350 330 Z"
+          fill="#2BA8A0" opacity="0.6"/>
+    <!-- 头发动态飘动(顶部) -->
+    <path d="M 340 305
+             Q 360 280 380 285
+             Q 360 295 345 320 Z"
+          fill="#5BE5D8" opacity="0.7"/>
+    <path d="M 460 305
+             Q 440 280 420 285
+             Q 440 295 455 320 Z"
+          fill="#5BE5D8" opacity="0.7"/>
+  </g>
+
+  <!-- 耳机 -->
+  <g>
+    <!-- 头梁 -->
+    <path d="M 335 340
+             Q 400 295 465 340"
+          stroke="#0a0f1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M 335 340
+             Q 400 305 465 340"
+          stroke="#39C5BB" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- 左耳罩 -->
+    <ellipse cx="332" cy="385" rx="18" ry="22" fill="#0a0f1a"/>
+    <ellipse cx="332" cy="385" rx="12" ry="16" fill="#39C5BB"/>
+    <circle cx="332" cy="385" r="6" fill="#5BE5D8"/>
+    <circle cx="332" cy="385" r="2" fill="#fff"/>
+    <!-- 右耳罩 -->
+    <ellipse cx="468" cy="385" rx="18" ry="22" fill="#0a0f1a"/>
+    <ellipse cx="468" cy="385" rx="12" ry="16" fill="#39C5BB"/>
+    <circle cx="468" cy="385" r="6" fill="#5BE5D8"/>
+    <circle cx="468" cy="385" r="2" fill="#fff"/>
+  </g>
+
+  <!-- 双马尾(主飘动部分 - 从头顶两侧飘出) -->
+  <g>
+    <!-- 左双马尾 - 飘动 -->
+    <path d="M 330 320
+             Q 290 340 260 380
+             Q 220 440 195 510
+             Q 175 580 170 660
+             Q 170 730 195 790
+             Q 210 820 235 825
+             Q 250 810 245 780
+             Q 230 720 235 660
+             Q 245 580 270 510
+             Q 295 450 325 400
+             Q 340 380 350 360
+             Z"
+          fill="url(#hairGrad)"/>
+    <!-- 左双马尾高光 -->
+    <path d="M 320 350
+             Q 285 380 250 440
+             Q 215 510 195 590
+             Q 180 670 195 750"
+          stroke="#5BE5D8" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>
+    <!-- 左双马尾末端发饰(红色发卡) -->
+    <g>
+      <rect x="195" y="780" width="40" height="14" rx="3" fill="url(#accentGrad)" transform="rotate(75 215 787)"/>
+      <circle cx="205" cy="785" r="2" fill="#fff" transform="rotate(75 205 785)"/>
+      <circle cx="225" cy="789" r="2" fill="#fff" transform="rotate(75 225 789)"/>
+    </g>
+
+    <!-- 右双马尾 - 大幅向上飘起(舞动主旋律) -->
+    <path d="M 470 320
+             Q 510 340 540 380
+             Q 580 430 605 490
+             Q 625 560 620 640
+             Q 610 720 575 780
+             Q 540 820 510 815
+             Q 495 800 510 770
+             Q 545 720 555 660
+             Q 560 580 540 510
+             Q 515 450 485 400
+             Q 470 380 460 360
+             Z"
+          fill="url(#hairGrad)"/>
+    <!-- 右双马尾高光 -->
+    <path d="M 485 350
+             Q 525 390 565 460
+             Q 600 540 610 620
+             Q 605 700 580 770"
+          stroke="#5BE5D8" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>
+    <!-- 右双马尾末端发饰(红色发卡) -->
+    <g>
+      <rect x="565" y="780" width="40" height="14" rx="3" fill="url(#accentGrad)" transform="rotate(-75 585 787)"/>
+      <circle cx="575" cy="785" r="2" fill="#fff" transform="rotate(-75 575 785)"/>
+      <circle cx="595" cy="789" r="2" fill="#fff" transform="rotate(-75 595 789)"/>
+    </g>
+  </g>
+
+  <!-- 发尾飘动(额外细节) -->
+  <g opacity="0.8">
+    <!-- 左发尾小飘带 -->
+    <path d="M 200 800
+             Q 180 850 170 900
+             Q 165 920 175 920
+             Q 185 905 195 870
+             Q 210 830 220 810 Z"
+          fill="#2BA8A0"/>
+    <!-- 右发尾小飘带 -->
+    <path d="M 555 800
+             Q 575 850 590 895
+             Q 595 915 585 918
+             Q 575 905 565 875
+             Q 545 835 535 815 Z"
+          fill="#2BA8A0"/>
+  </g>
+
+  <!-- 飘散的发丝(动感) -->
+  <g stroke="#5BE5D8" stroke-width="1.5" fill="none" opacity="0.6" stroke-linecap="round">
+    <path d="M 240 200 Q 250 180 245 160"/>
+    <path d="M 560 200 Q 550 180 555 160"/>
+    <path d="M 220 250 Q 210 235 215 220"/>
+    <path d="M 580 250 Q 590 235 585 220"/>
+  </g>
+
+  <!-- 粒子装饰(散落周围) -->
+  <g fill="#5BE5D8">
+    <circle cx="160" cy="380" r="2" opacity="0.8"/>
+    <circle cx="640" cy="280" r="2.5" opacity="0.9"/>
+    <circle cx="100" cy="480" r="1.5" opacity="0.7"/>
+    <circle cx="700" cy="450" r="2" opacity="0.8"/>
+    <circle cx="130" cy="600" r="1.8" opacity="0.6"/>
+    <circle cx="680" cy="600" r="1.5" opacity="0.7"/>
+    <circle cx="180" cy="150" r="1.5" opacity="0.5"/>
+    <circle cx="620" cy="120" r="2" opacity="0.6"/>
+  </g>
+
+  <!-- 标题文字装饰(可选) -->
+  <g opacity="0.4">
+    <text x="400" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#39C5BB" letter-spacing="4">HATSUNE MIKU</text>
+    <line x1="320" y1="95" x2="380" y2="95" stroke="#39C5BB" stroke-width="1"/>
+    <line x1="420" y1="95" x2="480" y2="95" stroke="#39C5BB" stroke-width="1"/>
+  </g>
+
+  <!-- 底部装饰条 -->
+  <g opacity="0.3">
+    <rect x="200" y="970" width="400" height="1" fill="#39C5BB"/>
+    <circle cx="200" cy="970" r="2" fill="#39C5BB"/>
+    <circle cx="600" cy="970" r="2" fill="#39C5BB"/>
+  </g>
+</svg>

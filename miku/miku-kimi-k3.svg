@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <title>Hatsune Miku — Flat Silhouette</title>
+  <desc>初音未来 平面设计剪影风格,无五官</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0D1020"/>
+      <stop offset="0.55" stop-color="#131730"/>
+      <stop offset="1" stop-color="#0B0E1C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#39C5BB" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#39C5BB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#39C5BB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FF0E7"/>
+      <stop offset="0.35" stop-color="#4FD8CC"/>
+      <stop offset="0.75" stop-color="#2BB8AB"/>
+      <stop offset="1" stop-color="#179186"/>
+    </linearGradient>
+    <linearGradient id="tailGradL" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63E2D7"/>
+      <stop offset="0.5" stop-color="#34C2B5"/>
+      <stop offset="1" stop-color="#128A80"/>
+    </linearGradient>
+    <linearGradient id="tailGradR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#63E2D7"/>
+      <stop offset="0.5" stop-color="#34C2B5"/>
+      <stop offset="1" stop-color="#128A80"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F4F8"/>
+      <stop offset="1" stop-color="#D8D8E4"/>
+    </linearGradient>
+    <linearGradient id="tieGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FE0D3"/>
+      <stop offset="1" stop-color="#1FA79B"/>
+    </linearGradient>
+    <g id="note1">
+      <ellipse cx="0" cy="10" rx="7" ry="5.4" transform="rotate(-20 0 10)"/>
+      <rect x="4.6" y="-14" width="2.6" height="24" rx="1"/>
+      <path d="M4.6 -14 C 10 -12 13 -8 13 -3 C 10 -7 7 -8 4.6 -9 Z"/>
+    </g>
+    <g id="note2">
+      <ellipse cx="0" cy="10" rx="6" ry="4.6" transform="rotate(-20 0 10)"/>
+      <ellipse cx="18" cy="7" rx="6" ry="4.6" transform="rotate(-20 18 7)"/>
+      <rect x="4.4" y="-12" width="2.4" height="22" rx="1"/>
+      <rect x="22.4" y="-15" width="2.4" height="22" rx="1"/>
+      <path d="M4.4 -12 L 24.8 -15 L 24.8 -9 L 4.4 -6 Z"/>
+    </g>
+    <path id="spark" d="M0 -10 C 1.6 -3 3 -1.6 10 0 C 3 1.6 1.6 3 0 10 C -1.6 3 -3 1.6 -10 0 C -3 -1.6 -1.6 -3 0 -10 Z"/>
+  </defs>
+
+  <!-- ===== background ===== -->
+  <rect width="900" height="1200" fill="url(#bgGrad)"/>
+  <circle cx="450" cy="540" r="360" fill="url(#glow)"/>
+  <circle cx="450" cy="540" r="292" fill="none" stroke="#39C5BB" stroke-opacity="0.30" stroke-width="2"/>
+  <circle cx="450" cy="540" r="318" fill="none" stroke="#39C5BB" stroke-opacity="0.16" stroke-width="1.4" stroke-dasharray="2 10"/>
+  <circle cx="450" cy="540" r="250" fill="none" stroke="#FF5C8A" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="1 8"/>
+
+  <!-- floating deco -->
+  <use href="#note1" x="0" y="0" transform="translate(170 300) scale(1.6)" fill="#39C5BB" opacity="0.55"/>
+  <use href="#note2" transform="translate(700 250) scale(1.4)" fill="#39C5BB" opacity="0.45"/>
+  <use href="#note1" transform="translate(745 620) scale(1.2) rotate(10)" fill="#FF5C8A" opacity="0.5"/>
+  <use href="#note2" transform="translate(140 660) scale(1.1) rotate(-8)" fill="#39C5BB" opacity="0.35"/>
+  <use href="#note1" transform="translate(660 880) scale(1.0) rotate(-12)" fill="#8FF0E7" opacity="0.4"/>
+  <use href="#spark" transform="translate(235 200) scale(1.1)" fill="#8FF0E7" opacity="0.8"/>
+  <use href="#spark" transform="translate(690 420) scale(0.8)" fill="#FF5C8A" opacity="0.7"/>
+  <use href="#spark" transform="translate(190 520) scale(0.65)" fill="#39C5BB" opacity="0.7"/>
+  <use href="#spark" transform="translate(640 180) scale(0.9)" fill="#39C5BB" opacity="0.6"/>
+  <circle cx="255" cy="420" r="4" fill="#39C5BB" opacity="0.5"/>
+  <circle cx="705" cy="760" r="5" fill="#39C5BB" opacity="0.4"/>
+  <circle cx="150" cy="820" r="3.4" fill="#FF5C8A" opacity="0.45"/>
+  <circle cx="755" cy="350" r="3" fill="#8FF0E7" opacity="0.5"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="452" cy="912" rx="185" ry="24" fill="#000000" opacity="0.45"/>
+  <ellipse cx="452" cy="912" rx="130" ry="15" fill="#39C5BB" opacity="0.10"/>
+
+  <!-- ===== twin tails (back) ===== -->
+  <path fill="url(#tailGradL)" d="M 414 176
+    C 348 152 282 172 242 232
+    C 204 290 184 372 179 462
+    C 174 552 167 652 149 732
+    C 144 757 138 778 129 796
+    C 126 802 132 808 139 803
+    C 152 793 166 776 177 752
+    C 199 706 211 636 217 566
+    C 224 484 236 402 258 330
+    C 280 258 326 210 380 192
+    C 392 187 404 181 414 176 Z"/>
+  <path fill="#0E7A71" opacity="0.55" d="M 396 190
+    C 336 214 288 268 264 344
+    C 242 414 231 494 224 572
+    C 218 642 206 706 186 752
+    C 198 714 206 652 212 584
+    C 219 500 230 416 252 342
+    C 274 268 322 216 380 194 Z"/>
+  <path fill="#B5F6EF" opacity="0.75" d="M 380 186
+    C 322 204 272 252 246 322
+    C 252 316 258 312 264 308
+    C 288 246 330 204 384 190 Z"/>
+  <path fill="url(#tailGradR)" d="M 486 176
+    C 552 152 618 172 658 232
+    C 696 290 716 372 721 462
+    C 726 552 733 652 751 732
+    C 756 757 762 778 771 796
+    C 774 802 768 808 761 803
+    C 748 793 734 776 723 752
+    C 701 706 689 636 683 566
+    C 676 484 664 402 642 330
+    C 620 258 574 210 520 192
+    C 508 187 496 181 486 176 Z"/>
+  <path fill="#0E7A71" opacity="0.55" d="M 504 190
+    C 564 214 612 268 636 344
+    C 658 414 669 494 676 572
+    C 682 642 694 706 714 752
+    C 702 714 694 652 688 584
+    C 681 500 670 416 648 342
+    C 626 268 578 216 520 194 Z"/>
+  <path fill="#B5F6EF" opacity="0.75" d="M 520 186
+    C 578 204 628 252 654 322
+    C 648 316 642 312 636 308
+    C 612 246 570 204 516 190 Z"/>
+
+  <!-- motion arcs near hair tips -->
+  <path d="M 96 760 C 108 790 126 814 150 830" fill="none" stroke="#39C5BB" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 804 760 C 792 790 774 814 750 830" fill="none" stroke="#39C5BB" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- ===== body ===== -->
+  <!-- neck -->
+  <path fill="#F8DCC8" d="M 436 276 L 436 318 C 436 326 464 326 464 318 L 464 276 Z"/>
+
+  <!-- legs (skin) -->
+  <path fill="#F8DCC8" d="M 406 548 C 401 596 399 636 401 676 L 431 676 C 434 632 437 592 440 548 Z"/>
+  <path fill="#F8DCC8" d="M 460 548 C 463 592 466 632 469 676 L 499 676 C 501 636 499 596 494 548 Z"/>
+  <path fill="#E9C3AB" d="M 428 548 L 440 548 C 437 592 434 632 431 676 L 424 676 Z"/>
+  <path fill="#E9C3AB" d="M 460 548 L 472 548 L 476 676 L 469 676 C 466 632 463 592 460 548 Z"/>
+
+  <!-- boots -->
+  <path fill="#23232C" d="M 399 652
+    C 397 700 397 750 399 800
+    C 400 830 401 854 401 870
+    C 389 878 381 888 379 898
+    L 379 906 L 429 906
+    C 431 894 431 880 429 866
+    C 428 828 427 778 428 728
+    C 429 702 430 676 431 652 Z"/>
+  <path fill="#23232C" d="M 469 652
+    C 470 676 471 702 472 728
+    C 473 778 472 828 471 866
+    C 469 880 469 894 471 906
+    L 521 906 L 521 898
+    C 519 888 511 878 499 870
+    C 499 854 500 830 501 800
+    C 503 750 503 700 501 652 Z"/>
+  <!-- boot shading -->
+  <path fill="#17171E" d="M 416 652 L 431 652 C 430 676 429 702 428 728 C 427 778 428 828 429 866 C 431 880 431 894 429 906 L 414 906 C 417 824 417 736 416 652 Z"/>
+  <path fill="#17171E" d="M 486 652 L 501 652 C 503 700 503 750 501 800 C 500 830 499 854 499 870 C 511 878 519 888 521 898 L 521 906 L 506 906 C 489 826 485 736 486 652 Z"/>
+  <!-- boot top trim -->
+  <path fill="#39C5BB" d="M 399 652 C 409 658 421 658 431 652 L 431 662 C 421 668 409 668 399 662 Z"/>
+  <path fill="#39C5BB" d="M 469 652 C 479 658 491 658 501 652 L 501 662 C 491 668 479 668 469 662 Z"/>
+  <!-- soles & heels -->
+  <path fill="#39C5BB" d="M 379 906 L 429 906 L 429 912 L 379 912 Z"/>
+  <path fill="#39C5BB" d="M 471 906 L 521 906 L 521 912 L 471 912 Z"/>
+  <rect x="415" y="884" width="12" height="22" fill="#17171E"/>
+  <rect x="473" y="884" width="12" height="22" fill="#17171E"/>
+
+  <!-- skirt -->
+  <path fill="#2A2A34" d="M 400 456
+    C 426 468 474 468 500 456
+    L 549 546
+    C 519 565 480 572 450 572
+    C 420 572 381 565 351 546 Z"/>
+  <!-- pleat shadows -->
+  <path fill="#1B1B23" opacity="0.6" d="M 420 466 L 431 468 L 414 562 L 401 558 Z"/>
+  <path fill="#1B1B23" opacity="0.6" d="M 448 470 L 459 470 L 458 572 L 446 572 Z"/>
+  <path fill="#1B1B23" opacity="0.6" d="M 478 468 L 489 466 L 506 558 L 493 562 Z"/>
+  <path fill="#3A3A48" opacity="0.8" d="M 434 468 L 441 469 L 432 566 L 424 564 Z"/>
+  <path fill="#3A3A48" opacity="0.8" d="M 466 469 L 473 468 L 481 564 L 473 566 Z"/>
+  <!-- skirt hem trim -->
+  <path fill="#39C5BB" d="M 351 546 C 381 565 420 572 450 572 C 480 572 519 565 549 546 L 545 534 C 516 551 478 558 450 558 C 422 558 384 551 355 534 Z"/>
+  <!-- digital squares on trim -->
+  <rect x="392" y="549" width="7" height="7" fill="#0E7A71" transform="rotate(8 395 552)"/>
+  <rect x="425" y="555" width="7" height="7" fill="#0E7A71" transform="rotate(3 428 558)"/>
+  <rect x="459" y="555" width="7" height="7" fill="#0E7A71" transform="rotate(-3 462 558)"/>
+  <rect x="493" y="549" width="7" height="7" fill="#0E7A71" transform="rotate(-8 496 552)"/>
+
+  <!-- torso / shirt -->
+  <path fill="url(#shirtGrad)" d="M 396 330
+    C 412 320 430 316 450 316
+    C 470 316 488 320 504 330
+    C 509 358 508 396 502 436
+    C 500 448 498 454 496 460
+    C 470 470 430 470 404 460
+    C 400 448 396 428 394 404
+    C 392 378 393 352 396 330 Z"/>
+  <path fill="#C9C9D8" d="M 482 322 C 492 326 500 330 504 334 C 509 360 508 398 502 436 C 500 448 498 454 496 460 C 486 464 476 466 466 467 C 480 420 484 368 482 322 Z"/>
+  <!-- collar -->
+  <path fill="#2A2A34" d="M 422 320 L 448 336 L 441 354 L 415 332 Z"/>
+  <path fill="#2A2A34" d="M 478 320 L 452 336 L 459 354 L 485 332 Z"/>
+  <path fill="#39C5BB" d="M 422 320 L 448 336 L 446 340 L 420 324 Z"/>
+  <path fill="#39C5BB" d="M 478 320 L 452 336 L 454 340 L 480 324 Z"/>
+  <!-- tie -->
+  <path fill="url(#tieGrad)" d="M 439 334 L 461 334 L 464 352 L 436 352 Z"/>
+  <path fill="url(#tieGrad)" d="M 436 352 L 464 352 L 459 430 L 450 440 L 441 430 Z"/>
+  <path fill="#0E7A71" d="M 436 376 L 464 376 L 464 383 L 436 383 Z"/>
+
+  <!-- right arm (skin) + sleeve, extended -->
+  <path fill="#F8DCC8" d="M 504 330 C 524 348 540 374 552 404 C 558 420 564 436 570 450 L 590 441 C 584 424 577 406 569 388 C 556 360 540 338 520 324 Z"/>
+  <path fill="#23232C" d="M 524 350 C 540 368 553 392 562 418 C 567 432 571 444 575 454 L 597 443 C 591 426 585 408 577 390 C 565 364 550 344 532 330 Z"/>
+  <path fill="#17171E" d="M 540 356 C 552 372 562 392 569 414 L 577 450 L 597 443 C 591 426 585 408 577 390 C 568 370 556 352 540 338 Z"/>
+  <path fill="#39C5BB" d="M 524 350 C 530 342 540 334 550 330 L 556 340 C 547 344 538 350 531 358 Z"/>
+  <path fill="#39C5BB" d="M 573 448 L 596 438 L 600 448 L 577 458 Z"/>
+  <!-- right hand -->
+  <path fill="#F8DCC8" d="M 578 450 C 585 444 595 443 603 448 C 611 453 616 462 616 472 C 616 481 611 488 603 491 C 595 494 586 491 581 484 C 576 477 574 468 575 460 C 576 456 577 452 578 450 Z"/>
+
+  <!-- left arm bent up to headphone -->
+  <path fill="#F8DCC8" d="M 396 328 C 372 320 350 318 338 326 C 332 330 330 338 333 346 L 350 352 C 350 344 356 338 366 338 C 376 338 388 342 396 348 Z"/>
+  <path fill="#23232C" d="M 348 316
+    C 334 314 324 320 321 331
+    C 318 342 323 352 333 358
+    C 350 370 366 384 378 398
+    L 396 379
+    C 386 365 375 350 366 336
+    C 361 328 356 320 348 316 Z"/>
+  <path fill="#17171E" d="M 340 318 C 330 318 323 324 322 333 C 321 342 326 351 335 357 C 350 368 364 381 376 394 L 384 386 C 370 366 356 344 348 326 Z"/>
+  <path fill="#39C5BB" d="M 378 398 L 396 379 L 404 388 L 386 407 Z"/>
+  <!-- left hand at headphone -->
+  <path fill="#F8DCC8" d="M 382 396 C 376 402 373 410 375 418 C 377 426 384 431 392 430 C 400 429 406 422 406 414 C 406 406 401 399 393 396 C 389 394 385 394 382 396 Z"/>
+
+  <!-- ===== head ===== -->
+  <path fill="#FBE3D3" d="M 400 224 C 400 184 422 166 450 166 C 478 166 500 184 500 224 C 500 254 478 282 450 282 C 422 282 400 254 400 224 Z"/>
+
+  <!-- hair cap & bangs -->
+  <path fill="url(#hairGrad)" d="M 396 224
+    C 390 168 415 144 450 144
+    C 485 144 510 168 504 224
+    C 499 212 495 204 489 198
+    C 491 212 490 224 486 234
+    C 479 216 472 204 464 196
+    C 467 210 466 224 462 236
+    C 455 218 448 206 441 198
+    C 444 212 443 226 438 238
+    C 432 220 425 208 418 202
+    C 420 216 417 228 411 238
+    C 405 232 399 228 396 224 Z"/>
+  <!-- side strands -->
+  <path fill="url(#hairGrad)" d="M 402 194 C 389 224 384 266 388 308 C 390 328 396 342 404 350 C 400 324 400 294 404 264 C 407 238 412 214 419 200 C 413 196 407 194 402 194 Z"/>
+  <path fill="url(#hairGrad)" d="M 498 194 C 511 224 516 266 512 308 C 510 328 504 342 496 350 C 500 324 500 294 496 264 C 493 238 488 214 481 200 C 487 196 493 194 498 194 Z"/>
+
+  <!-- headphone band -->
+  <path d="M 386 216 C 394 162 418 140 450 140 C 482 140 506 162 514 216" fill="none" stroke="#23232C" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 386 216 C 394 162 418 140 450 140 C 482 140 506 162 514 216" fill="none" stroke="#3A3A48" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- ear cups -->
+  <g transform="rotate(-8 390 232)">
+    <rect x="374" y="208" width="30" height="50" rx="13" fill="#23232C"/>
+    <rect x="380" y="216" width="18" height="34" rx="9" fill="#39C5BB" opacity="0.9"/>
+    <rect x="384" y="222" width="10" height="22" rx="5" fill="#0E7A71"/>
+  </g>
+  <g transform="rotate(8 510 232)">
+    <rect x="496" y="208" width="30" height="50" rx="13" fill="#23232C"/>
+    <rect x="502" y="216" width="18" height="34" rx="9" fill="#FF5C8A" opacity="0.9"/>
+    <rect x="506" y="222" width="10" height="22" rx="5" fill="#C23A66"/>
+  </g>
+
+  <!-- hair bands -->
+  <g transform="rotate(-14 404 186)">
+    <rect x="388" y="174" width="32" height="24" rx="5" fill="#FF5C8A"/>
+    <rect x="388" y="182" width="32" height="5" fill="#C23A66"/>
+  </g>
+  <g transform="rotate(14 496 186)">
+    <rect x="480" y="174" width="32" height="24" rx="5" fill="#FF5C8A"/>
+    <rect x="480" y="182" width="32" height="5" fill="#C23A66"/>
+  </g>
+
+  <!-- front sparkles -->
+  <use href="#spark" transform="translate(300 700) scale(0.7)" fill="#8FF0E7" opacity="0.6"/>
+  <use href="#spark" transform="translate(610 760) scale(0.55)" fill="#39C5BB" opacity="0.55"/>
+
+  <!-- title -->
+  <g opacity="0.85">
+    <text x="450" y="1040" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" letter-spacing="14" fill="#8FF0E7">HATSUNE MIKU</text>
+    <rect x="330" y="1062" width="90" height="2" fill="#39C5BB" opacity="0.6"/>
+    <rect x="480" y="1062" width="90" height="2" fill="#39C5BB" opacity="0.6"/>
+    <text x="450" y="1070" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" letter-spacing="6" fill="#FF5C8A" opacity="0.9">3 9</text>
+  </g>
+</svg>

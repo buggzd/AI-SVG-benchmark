@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="MIKU/01：八个生成模型对初音未来的视觉转译，一场发生在浏览器中的电子艺术展。">
+  <title>MIKU/01 — 合成声场电子艺术展</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+
+    :root {
+      --ink: #090909;
+      --paper: #f0f0ea;
+      --white: #fafafa;
+      --cyan: #20e2d1;
+      --signal: #d9ff43;
+      --coral: #ff604d;
+      --violet: #8d7bff;
+      --pink: #ff7ac8;
+      --line-dark: rgba(255,255,255,.22);
+      --line-light: rgba(9,9,9,.22);
+      --sans: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+    }
+
+    html { scroll-behavior: smooth; background: var(--ink); }
+    body {
+      color: var(--white);
+      background: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; }
+    button { color: inherit; font: inherit; }
+    ::selection { color: var(--ink); background: var(--signal); }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      opacity: .055;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 120;
+      width: 0;
+      height: 3px;
+      background: var(--signal);
+    }
+
+    .site-nav {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 72px;
+      padding: 0 28px;
+      border-bottom: 1px solid var(--line-dark);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+    .site-nav__brand { font-size: 16px; font-weight: 800; text-decoration: none; }
+    .site-nav__meta { color: rgba(255,255,255,.62); }
+    .site-nav__link { justify-self: end; text-underline-offset: 5px; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 92svh;
+      overflow: hidden;
+      isolation: isolate;
+      background: #0a0a0d;
+    }
+    .hero__art {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.03);
+      animation: heroIn 1.5s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.08) 38%, rgba(0,0,0,.76) 100%),
+        linear-gradient(90deg, rgba(0,0,0,.5), transparent 48%, rgba(0,0,0,.12));
+    }
+    .hero__content {
+      align-self: end;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 29vw);
+      gap: 30px;
+      align-items: end;
+      width: 100%;
+      padding: 120px 28px 34px;
+    }
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .hero__eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--signal); }
+    .hero h1 {
+      max-width: 1050px;
+      font-size: clamp(68px, 13.2vw, 200px);
+      font-weight: 800;
+      line-height: .74;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .hero h1 span { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--white); }
+    .hero__note {
+      min-width: 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line-dark);
+    }
+    .hero__note p { max-width: 390px; font-size: 15px; line-height: 1.65; }
+    .hero__note small {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      color: rgba(255,255,255,.62);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .marquee {
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--signal);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      white-space: nowrap;
+    }
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      padding: 13px 0 12px;
+      animation: marquee 25s linear infinite;
+    }
+    .marquee span { font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .marquee span::after { content: "✳"; padding: 0 32px; }
+
+    .statement {
+      color: var(--ink);
+      background: var(--paper);
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 40px;
+      padding: 130px 28px 150px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .statement__body { max-width: 1120px; }
+    .statement h2 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 6vw, 92px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+    .statement h2 em { color: var(--coral); font-weight: 400; }
+    .statement__meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 70px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-light);
+    }
+    .statement__meta dt { margin-bottom: 9px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .statement__meta dd { font-family: var(--serif); font-size: 22px; }
+
+    .works { color: var(--ink); background: var(--paper); }
+    .works__header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 26px 28px 20px;
+      border-bottom: 1px solid var(--line-light);
+      background: rgba(240,240,234,.9);
+      backdrop-filter: blur(16px);
+    }
+    .works__header h2 { font-size: clamp(34px, 5vw, 74px); line-height: 1; text-transform: uppercase; }
+    .works__header p { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+
+    .artwork {
+      display: grid;
+      grid-template-columns: 25% 50% 25%;
+      min-height: min(930px, 100svh);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .artwork:nth-child(even) { background: #e5e5df; }
+    .artwork__side,
+    .artwork__copy { padding: 28px; }
+    .artwork__side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line-light);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .artwork__number { font-size: clamp(60px, 8vw, 124px); line-height: .78; }
+    .artwork__model::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; background: var(--accent); border-radius: 50%; }
+    .artwork__stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-width: 0;
+      background: #101014;
+      cursor: zoom-in;
+      isolation: isolate;
+    }
+    .artwork__stage::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      z-index: 1;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.24), 0 18px 70px rgba(0,0,0,.34);
+      pointer-events: none;
+    }
+    .artwork__stage button {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .artwork__stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: clamp(14px, 3vw, 42px);
+      transition: transform .9s cubic-bezier(.2,.8,.2,1), filter .4s ease;
+    }
+    .artwork__stage:hover img { transform: scale(1.025); filter: saturate(1.08); }
+    .artwork__stage::after {
+      content: "查看作品  ↗";
+      position: absolute;
+      z-index: 3;
+      right: 16px;
+      bottom: 16px;
+      padding: 9px 11px;
+      color: var(--ink);
+      background: var(--signal);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .25s ease;
+      pointer-events: none;
+    }
+    .artwork__stage:hover::after { opacity: 1; transform: none; }
+    .artwork__copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-left: 1px solid var(--line-light);
+    }
+    .artwork__copy h3 { margin-bottom: 18px; font-family: var(--serif); font-size: clamp(32px, 4vw, 64px); font-weight: 400; line-height: .98; }
+    .artwork__copy p { max-width: 330px; font-size: 14px; line-height: 1.7; }
+    .artwork__copy dl { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--line-light); font-size: 10px; text-transform: uppercase; }
+    .artwork__copy dl div { display: flex; justify-content: space-between; margin-bottom: 7px; }
+    .artwork__copy dt { font-weight: 800; }
+
+    .outro {
+      min-height: 72svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      color: var(--white);
+      background: var(--ink);
+    }
+    .outro__main { display: flex; flex-direction: column; justify-content: space-between; padding: 38px 28px; border-right: 1px solid var(--line-dark); }
+    .outro__main h2 { max-width: 800px; font-family: var(--serif); font-size: clamp(50px, 7vw, 110px); font-weight: 400; line-height: .95; }
+    .outro__main h2 em { color: var(--cyan); font-weight: 400; }
+    .outro__main a { width: fit-content; font-size: 12px; font-weight: 800; text-underline-offset: 6px; text-transform: uppercase; }
+    .outro__index { display: grid; grid-auto-rows: minmax(84px, 1fr); }
+    .outro__index div { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1px solid var(--line-dark); }
+    .outro__index strong { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 34px); font-weight: 400; }
+    .outro__index span { color: rgba(255,255,255,.45); font-size: 10px; text-transform: uppercase; }
+
+    .viewer {
+      position: fixed;
+      z-index: 200;
+      inset: 0;
+      display: none;
+      grid-template-columns: 1fr minmax(260px, 22vw);
+      color: var(--white);
+      background:
+        radial-gradient(circle at 24% 24%, rgba(32,226,209,.16), transparent 34%),
+        radial-gradient(circle at 74% 58%, rgba(255,122,200,.12), transparent 34%),
+        rgba(6,6,6,.97);
+    }
+    .viewer.is-open { display: grid; animation: fadeIn .25s ease both; }
+    .viewer__image { display: grid; place-items: center; min-width: 0; padding: 24px; overflow: hidden; }
+    .viewer__image img { max-width: 100%; max-height: calc(100svh - 48px); object-fit: contain; filter: drop-shadow(0 28px 80px rgba(0,0,0,.55)); }
+    .viewer__panel { display: flex; flex-direction: column; padding: 24px; border-left: 1px solid var(--line-dark); background: rgba(0,0,0,.22); backdrop-filter: blur(18px); }
+    .viewer__close {
+      align-self: flex-end;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-dark);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 25px;
+      cursor: pointer;
+    }
+    .viewer__count { margin-top: auto; margin-bottom: 14px; color: rgba(255,255,255,.5); font-size: 10px; text-transform: uppercase; }
+    .viewer__title { font-family: var(--serif); font-size: clamp(30px, 3vw, 48px); font-weight: 400; line-height: 1; }
+    .viewer__model { margin-top: 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .viewer__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 36px; }
+    .viewer__controls button { height: 46px; border: 1px solid var(--line-dark); background: transparent; cursor: pointer; }
+    .viewer__controls button:hover, .viewer__close:hover { color: var(--ink); background: var(--signal); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    @keyframes heroIn { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: scale(1.03); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes fadeIn { from { opacity: 0; } }
+
+    @media (max-width: 900px) {
+      .hero { min-height: 88svh; }
+      .hero__content { grid-template-columns: 1fr; }
+      .hero__note { max-width: 500px; }
+      .statement { grid-template-columns: 1fr; padding-top: 90px; }
+      .artwork { grid-template-columns: 76px minmax(0, 1fr); min-height: auto; }
+      .artwork__side { grid-row: 1 / 3; padding: 18px 12px; }
+      .artwork__number { font-size: 50px; }
+      .artwork__model { writing-mode: vertical-rl; }
+      .artwork__stage { min-height: 72svh; }
+      .artwork__stage img { padding: 18px; }
+      .artwork__copy { padding: 28px 20px 50px; border-left: 0; border-top: 1px solid var(--line-light); }
+      .outro { grid-template-columns: 1fr; }
+      .outro__main { min-height: 55svh; border-right: 0; border-bottom: 1px solid var(--line-dark); }
+      .viewer { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; }
+      .viewer__image { padding: 62px 16px 8px; }
+      .viewer__image img { max-height: calc(100svh - 230px); }
+      .viewer__panel { padding: 16px; border-left: 0; border-top: 1px solid var(--line-dark); }
+      .viewer__close { position: fixed; top: 12px; right: 12px; }
+      .viewer__count { margin: 0 0 8px; }
+      .viewer__controls { position: absolute; right: 16px; bottom: 16px; width: 110px; margin: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .site-nav { min-height: 58px; padding: 0 16px; grid-template-columns: 1fr auto; }
+      .site-nav__meta { display: none; }
+      .hero__art { object-position: 58% center; }
+      .hero__content { padding: 110px 16px 24px; }
+      .hero h1 { font-size: clamp(58px, 21vw, 100px); }
+      .hero__note { padding-top: 12px; }
+      .hero__note p { padding-right: 14px; font-size: 13px; }
+      .hero__note small { display: block; margin-top: 16px; }
+      .hero__note small span:last-child { display: none; }
+      .statement { gap: 34px; padding: 76px 16px 90px; }
+      .statement__meta { grid-template-columns: 1fr; gap: 18px; margin-top: 46px; }
+      .statement__meta div { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line-light); }
+      .works__header { padding: 22px 16px 16px; }
+      .works__header p { display: none; }
+      .artwork { grid-template-columns: 48px minmax(0, 1fr); }
+      .artwork__side { padding: 14px 8px; }
+      .artwork__number { font-size: 34px; }
+      .artwork__stage { min-height: 58svh; }
+      .artwork__stage::before, .artwork__stage::after { display: none; }
+      .artwork__copy h3 { font-size: 38px; }
+      .outro__main, .outro__index div { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-nav__brand" href="#top">MIKU/01</a>
+    <span class="site-nav__meta">Synthetic Field / Online Exhibition</span>
+    <a class="site-nav__link" href="#works">作品索引 ↓</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <img class="hero__art" src="miku/miku_silhouette_gpt5.6-sol.svg" alt="初音未来平面剪影海报">
+    <div class="hero__content">
+      <div>
+        <p class="hero__eyebrow">Digital Art Exhibition · 2026</p>
+        <h1>合成<span>声场</span></h1>
+      </div>
+      <div class="hero__note">
+        <p>八个生成模型对同一文化符号的视觉转译。声音没有实体，但它留下了八种彼此冲突的形状。</p>
+        <small><span>Online / Worldwide</span><span>Scroll to enter ↓</span></small>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Machine vision meets virtual voice</span><span>八个模型</span><span>一个共同母题</span><span>MIKU / 01</span><span>Machine vision meets virtual voice</span><span>八个模型</span><span>一个共同母题</span><span>MIKU / 01</span>
+    </div>
+  </div>
+
+  <section class="statement" aria-labelledby="statement-title">
+    <p class="kicker reveal">01 / Curatorial Note</p>
+    <div class="statement__body reveal">
+      <h2 id="statement-title">当算法凝视同一个虚拟偶像，<em>风格</em>成为了机器的自画像。</h2>
+      <dl class="statement__meta">
+        <div><dt>参展作品</dt><dd>08</dd></div>
+        <div><dt>生成模型</dt><dd>08</dd></div>
+        <div><dt>展览媒介</dt><dd>SVG / Web</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <main class="works" id="works">
+    <div class="works__header">
+      <h2>Selected Works</h2>
+      <p>点击任意作品进入沉浸视图</p>
+    </div>
+    <div id="artworkList"></div>
+  </main>
+
+  <footer class="outro">
+    <div class="outro__main">
+      <h2>虚拟歌声，<br><em>真实回声。</em></h2>
+      <a href="#top">回到展览入口 ↑</a>
+    </div>
+    <div class="outro__index" id="footerIndex" aria-label="作品索引"></div>
+  </footer>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="viewer__image"><img id="viewerImage" src="" alt=""></div>
+    <aside class="viewer__panel">
+      <button class="viewer__close" id="viewerClose" type="button" aria-label="关闭作品视图">×</button>
+      <p class="viewer__count" id="viewerCount"></p>
+      <h2 class="viewer__title" id="viewerTitle"></h2>
+      <p class="viewer__model" id="viewerModel"></p>
+      <div class="viewer__controls">
+        <button id="viewerPrev" type="button" aria-label="上一件作品">←</button>
+        <button id="viewerNext" type="button" aria-label="下一件作品">→</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const artworks = [
+      { title: '赛璐璐 · 青蓝', model: 'DeepSeek V4', file: 'miku/hatsune-miku-ds-v4p.svg', note: '深空背景、青蓝双马尾与粉色信号，在精密的赛璐璐笔触中建立未来偶像的经典肖像。', color: '#20e2d1', format: '800 × 1000' },
+      { title: '月夜 · 星舞', model: 'Kimi K3 · Updated', file: 'miku/miku-kimi-k3.svg', note: '更新后的 Kimi K3 把月光、星尘与舞台姿态压进更高挑的画幅，像一张正在发声的夜色海报。', color: '#d9ff43', format: '900 × 1200' },
+      { title: '剪影 · 律动', model: 'Gemini 3.1 Pro', file: 'miku/gemini-3.1pro.svg', note: '剥离面孔与质感，只保留最具辨识度的轮廓。虚拟身份被压缩为纯粹的视觉节奏。', color: '#ff604d', format: '1000 × 1000' },
+      { title: '赛博 · 霓虹', model: 'GLM 5.2', file: 'miku/miku-glm5.2.svg', note: '环形轨道、几何切面与高饱和光线，共同构成一个持续运转的电子舞台。', color: '#20e2d1', format: '600 × 800' },
+      { title: '虹彩 · 冲刺', model: 'Grok 4.5', file: 'miku/grok4.5.svg', note: '垂直画幅强调速度感与舞台光束，人物像从电子频谱里跃出，带着明亮、直接的流行能量。', color: '#8d7bff', format: '600 × 900' },
+      { title: '童话 · 电声', model: 'Fable', file: 'miku/hatsune-miku-fable.svg', note: '柔和边缘与装饰性构图把虚拟偶像推向童话插画：甜美、轻盈，但仍然保留合成声的冷光。', color: '#ff7ac8', format: '800 × 800' },
+      { title: '星窗 · 海报', model: 'MiniMax M3', file: 'miku/hatsune_miku-minimax-m3.svg', note: '在海报式边框中组织人物、星光与蓝绿渐变，像一张已经准备进入唱片封面的视觉样张。', color: '#20e2d1', format: '800 × 1000' },
+      { title: '声之形 · MIKU/01', model: 'GPT-5.6 SOL', file: 'miku/miku_silhouette_gpt5.6-sol.svg', note: '青绿、黑色与珊瑚红在纸面碰撞。熟悉的双马尾被重组为一张具有印刷感的当代海报。', color: '#ff604d', format: '1200 × 1200' }
+    ];
+
+    const list = document.getElementById('artworkList');
+    const footerIndex = document.getElementById('footerIndex');
+    list.innerHTML = artworks.map((art, index) => `
+      <article class="artwork" style="--accent:${art.color}" id="work-${index + 1}">
+        <div class="artwork__side">
+          <span class="artwork__number">${String(index + 1).padStart(2, '0')}</span>
+          <span class="artwork__model">${art.model}</span>
+        </div>
+        <div class="artwork__stage reveal">
+          <img src="${art.file}" alt="${art.title}" loading="${index > 0 ? 'lazy' : 'eager'}">
+          <button type="button" data-open="${index}" aria-label="放大查看：${art.title}"></button>
+        </div>
+        <div class="artwork__copy reveal">
+          <h3>${art.title}</h3>
+          <p>${art.note}</p>
+          <dl>
+            <div><dt>Artist / Model</dt><dd>${art.model}</dd></div>
+            <div><dt>Medium</dt><dd>Generative SVG</dd></div>
+            <div><dt>Canvas</dt><dd>${art.format}</dd></div>
+          </dl>
+        </div>
+      </article>
+    `).join('');
+    footerIndex.innerHTML = artworks.map((art, index) => `<div><strong>${String(index + 1).padStart(2, '0')} / ${art.title}</strong><span>${art.model}</span></div>`).join('');
+
+    const progress = document.getElementById('progress');
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+    };
+    addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const viewer = document.getElementById('viewer');
+    const viewerImage = document.getElementById('viewerImage');
+    const viewerTitle = document.getElementById('viewerTitle');
+    const viewerModel = document.getElementById('viewerModel');
+    const viewerCount = document.getElementById('viewerCount');
+    const closeButton = document.getElementById('viewerClose');
+    let activeIndex = 0;
+    let lastTrigger = null;
+
+    function renderViewer(index) {
+      activeIndex = (index + artworks.length) % artworks.length;
+      const art = artworks[activeIndex];
+      viewerImage.src = art.file;
+      viewerImage.alt = art.title;
+      viewerTitle.textContent = art.title;
+      viewerModel.textContent = art.model;
+      viewerCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(artworks.length).padStart(2, '0')}`;
+    }
+    function openViewer(index, trigger) {
+      lastTrigger = trigger;
+      renderViewer(index);
+      viewer.classList.add('is-open');
+      document.body.classList.add('modal-open');
+      closeButton.focus();
+    }
+    function closeViewer() {
+      viewer.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+      viewerImage.src = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
+    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openViewer(Number(button.dataset.open), button)));
+    closeButton.addEventListener('click', closeViewer);
+    document.getElementById('viewerPrev').addEventListener('click', () => renderViewer(activeIndex - 1));
+    document.getElementById('viewerNext').addEventListener('click', () => renderViewer(activeIndex + 1));
+    viewer.addEventListener('click', event => { if (event.target === viewer) closeViewer(); });
+    document.addEventListener('keydown', event => {
+      if (!viewer.classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeViewer();
+      if (event.key === 'ArrowLeft') renderViewer(activeIndex - 1);
+      if (event.key === 'ArrowRight') renderViewer(activeIndex + 1);
+      if (event.key === 'Tab') {
+        const controls = [...viewer.querySelectorAll('button')];
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+  </script>
+</body>
+</html>

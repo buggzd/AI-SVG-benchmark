@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <!-- Soft flat background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="50%" stop-color="#B2EBF2"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <!-- Hair gradient for slight flat depth -->
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5CE1E6"/>
+      <stop offset="100%" stop-color="#00B8A9"/>
+    </linearGradient>
+    <linearGradient id="hairDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39C5BB"/>
+      <stop offset="100%" stop-color="#2A9D8F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="900" fill="url(#bgGrad)"/>
+
+  <!-- Decorative flat design circles (modern geometric accents) -->
+  <circle cx="80" cy="120" r="90" fill="#4DD0E1" opacity="0.18"/>
+  <circle cx="520" cy="180" r="70" fill="#26C6DA" opacity="0.15"/>
+  <circle cx="60" cy="750" r="110" fill="#00ACC1" opacity="0.12"/>
+  <circle cx="540" cy="820" r="80" fill="#0097A7" opacity="0.14"/>
+  <circle cx="300" cy="50" r="40" fill="#80DEEA" opacity="0.2"/>
+
+  <!-- Subtle floating flat musical notes for theme -->
+  <g fill="#00838F" opacity="0.25">
+    <path d="M480 320 c0-8 6-12 12-12 v40 c-8 2-12-4-12-12 z M492 308 a6 6 0 1 1 0 12 a6 6 0 0 1 0-12"/>
+    <path d="M90 480 c0-6 5-10 10-10 v32 c-6 1-10-3-10-10 z M100 470 a5 5 0 1 1 0 10 a5 5 0 0 1 0-10"/>
+    <path d="M510 580 c0-7 5-11 11-11 v36 c-7 2-11-3-11-11 z M521 569 a5.5 5.5 0 1 1 0 11 a5.5 5.5 0 0 1 0-11"/>
+  </g>
+
+  <!-- ========== CHARACTER ========== -->
+  <!-- Legs / Boots (base layer) -->
+  <!-- Left leg + boot -->
+  <path d="M255 480 
+           L240 720 
+           Q235 780 250 850 
+           L290 855 
+           Q300 780 295 720 
+           L280 480 Z" 
+        fill="#1A202C"/>
+  <!-- Right leg + boot (slightly forward for pose) -->
+  <path d="M320 475 
+           L345 710 
+           Q355 780 340 855 
+           L300 850 
+           Q290 780 300 710 
+           L315 475 Z" 
+        fill="#1A202C"/>
+  <!-- Boot teal accents (flat) -->
+  <path d="M248 820 L292 825 L290 845 L252 840 Z" fill="#39C5BB"/>
+  <path d="M305 815 L338 820 L335 845 L302 840 Z" fill="#39C5BB"/>
+
+  <!-- Skirt (layered flat pleat suggestion) -->
+  <path d="M230 430 
+           Q250 480 300 490 
+           Q350 480 370 430 
+           L360 510 
+           Q300 540 240 510 Z" 
+        fill="#2D3748"/>
+  <!-- Skirt highlight edge -->
+  <path d="M240 435 Q300 470 360 435 L355 455 Q300 485 245 455 Z" fill="#4A5568" opacity="0.6"/>
+
+  <!-- Torso / Top -->
+  <path d="M250 260 
+           Q240 350 245 430 
+           L355 430 
+           Q360 350 350 260 
+           Q320 240 300 245 
+           Q280 240 250 260 Z" 
+        fill="#4A5568"/>
+  <!-- Teal trim on top -->
+  <path d="M255 270 Q300 255 345 270 L340 290 Q300 275 260 290 Z" fill="#39C5BB"/>
+  <!-- Necktie (classic Miku teal) -->
+  <path d="M290 255 
+           L300 255 
+           L305 320 
+           L300 380 
+           L295 320 Z" 
+        fill="#39C5BB"/>
+  <path d="M288 250 L312 250 L308 265 L292 265 Z" fill="#2A9D8F"/>
+
+  <!-- Left arm (down, slightly out for balance) -->
+  <path d="M250 270 
+           Q200 300 180 380 
+           Q170 450 190 500 
+           L220 490 
+           Q210 440 220 380 
+           Q235 320 255 290 Z" 
+        fill="#4A5568"/>
+  <!-- Left hand (simplified flat) -->
+  <ellipse cx="200" cy="505" rx="22" ry="18" fill="#FFDAB9" transform="rotate(-20 200 505)"/>
+
+  <!-- Right arm (raised high, dynamic singing/dancing pose) -->
+  <path d="M350 265 
+           Q400 200 430 120 
+           Q450 80 470 90 
+           L450 130 
+           Q430 160 400 230 
+           Q370 280 355 290 Z" 
+        fill="#4A5568"/>
+  <!-- Right hand -->
+  <ellipse cx="465" cy="95" rx="20" ry="16" fill="#FFDAB9" transform="rotate(30 465 95)"/>
+  <!-- Sleeve teal cuff -->
+  <path d="M420 140 Q440 110 455 120 L445 145 Q430 155 415 150 Z" fill="#39C5BB"/>
+
+  <!-- Neck / head base (skin, minimal) -->
+  <ellipse cx="300" cy="220" rx="38" ry="45" fill="#FFDAB9"/>
+
+  <!-- Headphones (iconic flat shapes) -->
+  <!-- Headband -->
+  <path d="M230 145 Q300 100 370 145" fill="none" stroke="#2D3748" stroke-width="18" stroke-linecap="round"/>
+  <!-- Left earcup -->
+  <ellipse cx="225" cy="160" rx="28" ry="32" fill="#2D3748"/>
+  <ellipse cx="225" cy="160" rx="16" ry="18" fill="#39C5BB"/>
+  <!-- Right earcup -->
+  <ellipse cx="375" cy="160" rx="28" ry="32" fill="#2D3748"/>
+  <ellipse cx="375" cy="160" rx="16" ry="18" fill="#39C5BB"/>
+
+  <!-- ========== HAIR (main feature, flowing silhouette style) ========== -->
+  <!-- Main head hair mass + bangs (covers all facial features completely) -->
+  <path d="M220 140 
+           Q200 100 240 70 
+           Q300 40 360 70 
+           Q400 100 380 140 
+           Q370 180 360 200 
+           Q340 230 300 235 
+           Q260 230 240 200 
+           Q230 170 220 140 Z" 
+        fill="url(#hairGrad)"/>
+
+  <!-- Bangs (heavy flat coverage over face area) -->
+  <path d="M240 130 
+           Q260 160 280 150 
+           Q300 180 320 150 
+           Q340 160 360 130 
+           Q350 110 300 105 
+           Q250 110 240 130 Z" 
+        fill="#39C5BB"/>
+  <!-- Center bang detail -->
+  <path d="M285 115 Q300 145 315 115 Q300 125 285 115" fill="#2A9D8F"/>
+
+  <!-- LEFT TWIN TAIL (long, flowing, smooth dynamic curves - action feeling) -->
+  <path d="M230 150 
+           C 160 180, 100 250, 80 350 
+           C 60 480, 40 600, 70 750 
+           C 90 820, 140 870, 180 860 
+           C 160 780, 140 680, 150 580 
+           C 160 480, 180 380, 210 300 
+           C 220 240, 230 190, 240 160 
+           Z" 
+        fill="url(#hairDark)"/>
+  <!-- Left tail highlight strand for depth & flow -->
+  <path d="M225 160 
+           C 170 200, 120 280, 110 380 
+           C 100 500, 90 620, 120 740 
+           C 140 800, 160 830, 175 825 
+           C 150 740, 140 620, 150 500 
+           C 160 400, 190 300, 220 220 
+           Z" 
+        fill="#5CE1E6" opacity="0.55"/>
+
+  <!-- RIGHT TWIN TAIL (even more dramatic flow to the side & down) -->
+  <path d="M370 150 
+           C 440 170, 500 230, 530 340 
+           C 560 470, 570 600, 540 740 
+           C 520 820, 470 870, 420 850 
+           C 450 770, 480 670, 470 560 
+           C 460 450, 430 350, 390 280 
+           C 370 230, 365 180, 360 155 
+           Z" 
+        fill="url(#hairDark)"/>
+  <!-- Right tail highlight strand -->
+  <path d="M375 160 
+           C 430 190, 490 260, 510 370 
+           C 530 500, 540 630, 510 750 
+           C 490 810, 450 840, 425 830 
+           C 450 740, 470 620, 460 500 
+           C 450 400, 410 300, 380 220 
+           Z" 
+        fill="#5CE1E6" opacity="0.55"/>
+
+  <!-- Extra flowing side strands for smoothness & volume -->
+  <path d="M210 180 C 140 220, 90 300, 100 400 C 110 480, 160 520, 190 480 C 170 400, 180 300, 220 220 Z" 
+        fill="#39C5BB" opacity="0.85"/>
+  <path d="M390 175 C 460 210, 520 290, 510 400 C 500 490, 450 530, 410 490 C 430 400, 420 300, 385 210 Z" 
+        fill="#39C5BB" opacity="0.85"/>
+
+  <!-- Small hair ribbon accents (classic style, flat) -->
+  <path d="M215 200 Q200 210 210 230 Q225 220 215 200" fill="#E53E3E"/>
+  <path d="M385 195 Q400 205 390 225 Q375 215 385 195" fill="#E53E3E"/>
+
+  <!-- Tiny flat sparkles for beauty -->
+  <g fill="#FFFFFF" opacity="0.7">
+    <circle cx="150" cy="300" r="3"/>
+    <circle cx="460" cy="280" r="2.5"/>
+    <circle cx="100" cy="550" r="2"/>
+    <circle cx="500" cy="500" r="3"/>
+    <circle cx="180" cy="700" r="2"/>
+    <circle cx="420" cy="720" r="2.5"/>
+  </g>
+</svg>

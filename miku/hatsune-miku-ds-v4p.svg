@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <!-- 背景渐变 -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a1a"/>
+      <stop offset="50%" stop-color="#0d1525"/>
+      <stop offset="100%" stop-color="#0a0a2e"/>
+    </linearGradient>
+    <!-- 头发渐变 -->
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00e5d4"/>
+      <stop offset="40%" stop-color="#18c9b8"/>
+      <stop offset="100%" stop-color="#0d8a7a"/>
+    </linearGradient>
+    <linearGradient id="hairGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00f5e0"/>
+      <stop offset="60%" stop-color="#0fb8a5"/>
+      <stop offset="100%" stop-color="#066b5e"/>
+    </linearGradient>
+    <!-- 服饰渐变 -->
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2a4a"/>
+      <stop offset="50%" stop-color="#1e1e3a"/>
+      <stop offset="100%" stop-color="#151530"/>
+    </linearGradient>
+    <!-- 裙子渐变 -->
+    <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00d4c8"/>
+      <stop offset="100%" stop-color="#00887a"/>
+    </linearGradient>
+    <!-- 装饰渐变 -->
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b9d"/>
+      <stop offset="100%" stop-color="#c94a78"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff4477"/>
+      <stop offset="50%" stop-color="#ff6b9d"/>
+      <stop offset="100%" stop-color="#ff3366"/>
+    </linearGradient>
+    <!-- 光晕 -->
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.5">
+      <stop offset="0%" stop-color="#00e5d4" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#00e5d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ff6b9d" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ff6b9d" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 音符滤镜 -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <circle cx="400" cy="280" r="220" fill="url(#glowPink)"/>
+
+  <!-- 背景装饰音符 -->
+  <g opacity="0.08" fill="#00e5d4">
+    <text x="120" y="200" font-size="80" font-family="serif">♪</text>
+    <text x="620" y="180" font-size="60" font-family="serif">♫</text>
+    <text x="680" y="500" font-size="50" font-family="serif">♩</text>
+    <text x="90" y="550" font-size="70" font-family="serif">♪</text>
+    <text x="150" y="750" font-size="45" font-family="serif">♬</text>
+    <text x="650" y="700" font-size="55" font-family="serif">♫</text>
+    <text x="550" y="850" font-size="40" font-family="serif">♪</text>
+  </g>
+
+  <!-- 背景悬浮光点 -->
+  <g opacity="0.3">
+    <circle cx="180" cy="300" r="2" fill="#00e5d4"/>
+    <circle cx="620" cy="350" r="1.5" fill="#00e5d4"/>
+    <circle cx="150" cy="450" r="2.5" fill="#ff6b9d"/>
+    <circle cx="670" cy="600" r="2" fill="#00e5d4"/>
+    <circle cx="200" cy="650" r="1.5" fill="#ff6b9d"/>
+    <circle cx="600" cy="250" r="2" fill="#00e5d4"/>
+    <circle cx="700" cy="420" r="1.5" fill="#ff6b9d"/>
+    <circle cx="100" cy="350" r="1.5" fill="#00e5d4"/>
+    <circle cx="300" cy="150" r="2" fill="#00e5d4"/>
+    <circle cx="550" cy="100" r="1.5" fill="#ff6b9d"/>
+  </g>
+
+  <!-- ===== 初音未来主体 ===== -->
+
+  <!-- 左长马尾（后方层） -->
+  <g>
+    <!-- 左马尾主体 -->
+    <path d="M360 250 C340 240 310 280 290 330 C270 380 240 460 225 520 C210 580 200 660 205 730 C210 800 225 850 240 870 C255 890 260 880 258 850 C256 820 250 760 255 700 C260 640 275 570 295 510 C315 450 335 380 355 330 C375 280 385 260 370 255 Z" fill="url(#hairGrad)"/>
+    <!-- 左马尾高光 -->
+    <path d="M340 300 C325 340 305 400 290 460 C275 520 265 590 265 650 C265 710 270 750 275 770 C280 790 282 795 280 780 C278 750 272 680 278 620 C284 560 298 490 315 440 C332 390 348 345 360 310 Z" fill="#00f5e0" opacity="0.3"/>
+    <!-- 左马尾发丝 -->
+    <path d="M350 280 C335 340 310 430 295 510 C280 590 272 660 270 700" stroke="#00ffe8" stroke-width="1.5" fill="none" opacity="0.4"/>
+    <path d="M330 320 C315 380 295 470 280 540 C265 610 258 680 258 720" stroke="#0d8a7a" stroke-width="1.2" fill="none" opacity="0.3"/>
+  </g>
+
+  <!-- 右长马尾（后方层） -->
+  <g>
+    <path d="M440 250 C460 240 490 280 510 330 C530 380 560 460 575 520 C590 580 600 660 595 730 C590 800 575 850 560 870 C545 890 540 880 542 850 C544 820 550 760 545 700 C540 640 525 570 505 510 C485 450 465 380 445 330 C425 280 415 260 430 255 Z" fill="url(#hairGrad2)"/>
+    <!-- 右马尾高光 -->
+    <path d="M460 300 C475 340 495 400 510 460 C525 520 535 590 535 650 C535 710 530 750 525 770 C520 790 518 795 520 780 C522 750 528 680 522 620 C516 560 502 490 485 440 C468 390 452 345 440 310 Z" fill="#00f5e0" opacity="0.25"/>
+    <path d="M450 280 C465 340 490 430 505 510 C520 590 528 660 530 700" stroke="#00ffe8" stroke-width="1.5" fill="none" opacity="0.4"/>
+  </g>
+
+  <!-- 身体/连衣裙 - 上半身 -->
+  <g>
+    <!-- 躯干 -->
+    <path d="M345 380 C340 400 338 420 340 440 C342 460 348 480 355 500 C362 520 368 540 370 560 L430 560 C432 540 438 520 445 500 C452 480 458 460 460 440 C462 420 460 400 455 380 Z" fill="url(#dressGrad)"/>
+    <!-- 领口 -->
+    <path d="M360 380 C370 365 385 355 400 352 C415 355 430 365 440 380 L425 385 C418 368 405 358 400 356 C395 358 382 368 375 385 Z" fill="#2a2a50"/>
+    <!-- 领结/蝴蝶结 -->
+    <path d="M388 388 C382 375 370 370 358 375 C355 378 358 385 365 385 C372 385 380 385 388 388 Z" fill="url(#ribbonGrad)"/>
+    <path d="M412 388 C418 375 430 370 442 375 C445 378 442 385 435 385 C428 385 420 385 412 388 Z" fill="url(#ribbonGrad)"/>
+    <circle cx="400" cy="388" r="4" fill="#ff3366"/>
+  </g>
+
+  <!-- 手臂 -->
+  <g>
+    <!-- 左臂 - 自然下垂微曲 -->
+    <path d="M345 390 C330 395 315 410 305 430 C295 450 290 470 288 490 C286 510 286 520 288 525 C290 530 295 532 300 528 C305 524 310 510 315 495 C320 480 328 460 338 445 C348 430 355 420 350 410 Z" fill="url(#dressGrad)"/>
+    <!-- 左袖口 -->
+    <path d="M300 525 C296 528 288 530 285 528 C282 526 284 522 290 520 C296 518 302 520 300 525 Z" fill="#00d4c8" opacity="0.6"/>
+    <!-- 右臂 - 微抬，优雅 -->
+    <path d="M455 390 C470 385 490 375 505 360 C520 345 530 330 535 320 C540 310 542 305 538 302 C534 299 528 302 522 310 C516 318 505 335 492 350 C479 365 468 378 455 388 Z" fill="url(#dressGrad)"/>
+    <!-- 右袖口 -->
+    <path d="M538 305 C543 302 548 305 550 308 C552 311 548 315 542 316 C536 317 533 310 538 305 Z" fill="#00d4c8" opacity="0.6"/>
+  </g>
+
+  <!-- 裙子 -->
+  <g>
+    <path d="M370 560 C360 580 345 620 330 660 C315 700 305 740 300 770 C295 800 298 820 305 830 C312 840 320 838 325 825 C330 812 335 790 345 765 C355 740 368 710 385 685 C402 660 415 640 430 620 C445 640 455 660 470 685 C485 710 495 740 502 765 C509 790 514 812 516 825 C518 838 525 840 530 830 C535 820 535 800 530 770 C525 740 515 700 500 660 C485 620 470 580 458 560 Z" fill="url(#skirtGrad)"/>
+    <!-- 裙子褶皱 -->
+    <path d="M400 570 L400 720" stroke="#00ffe8" stroke-width="1.5" fill="none" opacity="0.2"/>
+    <path d="M385 585 L375 700" stroke="#00ffe8" stroke-width="1" fill="none" opacity="0.15"/>
+    <path d="M415 585 L425 700" stroke="#00887a" stroke-width="1" fill="none" opacity="0.2"/>
+    <path d="M355 640 L335 750" stroke="#00ffe8" stroke-width="1" fill="none" opacity="0.15"/>
+    <path d="M445 640 L465 750" stroke="#00887a" stroke-width="1" fill="none" opacity="0.15"/>
+    <!-- 裙摆装饰线 -->
+    <path d="M305 780 Q320 810 350 825 Q380 840 400 842 Q420 840 450 825 Q480 810 530 780" stroke="#00ffe8" stroke-width="2.5" fill="none" opacity="0.5"/>
+  </g>
+
+  <!-- 腿部 -->
+  <g fill="url(#dressGrad)">
+    <!-- 左腿 -->
+    <path d="M370 690 C372 700 374 720 375 740 C376 760 374 780 370 800 C366 820 362 840 360 860 C358 875 358 885 360 890 C362 895 366 895 368 890 C370 885 372 870 374 855 C376 840 380 820 385 800 C390 780 392 760 392 740 C392 720 390 700 388 690 Z"/>
+    <!-- 右腿 -->
+    <path d="M425 690 C428 700 430 720 432 740 C434 760 436 780 438 800 C440 820 442 840 444 855 C446 870 448 885 446 890 C444 895 440 895 438 890 C436 885 434 870 432 855 C430 840 426 820 420 800 C414 780 410 760 408 740 C406 720 408 700 410 690 Z"/>
+  </g>
+
+  <!-- 鞋子/靴子 -->
+  <g>
+    <!-- 左靴 -->
+    <path d="M355 885 C350 888 348 895 352 900 C356 905 365 908 375 908 C385 908 392 904 394 898 C396 892 392 886 385 883 C378 880 370 880 368 882 C366 884 358 883 355 885 Z" fill="#00d4c8"/>
+    <path d="M355 885 L375 908" stroke="#00887a" stroke-width="1" fill="none" opacity="0.3"/>
+    <!-- 右靴 -->
+    <path d="M438 883 C432 880 424 880 420 882 C416 884 410 883 408 885 C406 887 404 892 408 898 C412 904 420 908 430 908 C440 908 448 905 450 900 C452 895 448 890 442 887 C436 884 444 886 438 883 Z" fill="#00d4c8"/>
+    <path d="M408 885 L428 908" stroke="#00887a" stroke-width="1" fill="none" opacity="0.3"/>
+  </g>
+
+  <!-- 头部/前发 -->
+  <g>
+    <!-- 脸部轮廓 -->
+    <path d="M380 340 C380 320 382 300 388 285 C394 270 400 262 400 260 C400 262 406 270 412 285 C418 300 420 320 420 340 C420 360 418 370 414 372 C410 374 406 375 400 375 C394 375 390 374 386 372 C382 370 380 360 380 340 Z" fill="#f5e6d3"/>
+    <!-- 刘海 -->
+    <path d="M370 350 C368 330 370 310 375 295 C380 280 388 268 400 260 C412 268 420 280 425 295 C430 310 432 330 430 350 C425 345 418 340 410 338 C402 336 398 336 390 338 C382 340 375 345 370 350 Z" fill="url(#hairGrad)"/>
+    <!-- 刘海层次 -->
+    <path d="M385 345 C383 325 386 308 392 295 C398 282 405 275 400 270 C395 275 388 282 383 295 C378 308 376 325 378 340 Z" fill="#00f5e0" opacity="0.2"/>
+    <path d="M415 345 C417 325 414 308 408 295 C402 282 395 275 400 270 C405 275 412 282 417 295 C422 308 424 325 422 340 Z" fill="#0d8a7a" opacity="0.2"/>
+    <!-- 鬓发 -->
+    <path d="M370 355 C365 360 362 370 360 380 C358 390 356 398 358 405 C360 412 364 415 366 410 C368 405 370 395 372 385 C374 375 376 365 378 358 Z" fill="url(#hairGrad)"/>
+    <path d="M430 355 C435 360 438 370 440 380 C442 390 444 398 442 405 C440 412 436 415 434 410 C432 405 430 395 428 385 C426 375 424 365 422 358 Z" fill="url(#hairGrad2)"/>
+  </g>
+
+  <!-- 耳机/头饰 -->
+  <g>
+    <!-- 左耳机 -->
+    <path d="M355 325 C345 325 338 328 335 335 C332 342 334 350 340 355 C346 360 355 362 362 360 L365 355 L355 345 Z" fill="#1a1a3a"/>
+    <rect x="332" y="320" width="6" height="20" rx="3" fill="#2a2a50" transform="rotate(-15 335 330)"/>
+    <!-- 右耳机 -->
+    <path d="M445 325 C455 325 462 328 465 335 C468 342 466 350 460 355 C454 360 445 362 438 360 L435 355 L445 345 Z" fill="#1a1a3a"/>
+    <rect x="462" y="320" width="6" height="20" rx="3" fill="#2a2a50" transform="rotate(15 465 330)"/>
+    <!-- 头带 -->
+    <path d="M370 330 C375 320 385 310 400 308 C415 310 425 320 430 330" stroke="#2a2a50" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- 耳机装饰灯 -->
+    <circle cx="350" cy="340" r="3" fill="#00ffe8" filter="url(#softGlow)"/>
+    <circle cx="450" cy="340" r="3" fill="#00ffe8" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- 发饰（标志性方形发夹） -->
+  <g>
+    <rect x="340" y="275" width="16" height="10" rx="2" fill="#ff3366"/>
+    <rect x="342" y="277" width="12" height="6" rx="1" fill="#ff6b9d" opacity="0.6"/>
+    <rect x="444" y="275" width="16" height="10" rx="2" fill="#ff3366"/>
+    <rect x="446" y="277" width="12" height="6" rx="1" fill="#ff6b9d" opacity="0.6"/>
+  </g>
+
+  <!-- 飘散的发丝 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M290 500 C275 490 260 495 250 510" stroke="#00e5d4" stroke-width="2" opacity="0.5"/>
+    <path d="M285 540 C268 538 252 545 242 560" stroke="#00e5d4" stroke-width="1.5" opacity="0.4"/>
+    <path d="M510 500 C525 490 540 495 550 510" stroke="#00e5d4" stroke-width="2" opacity="0.5"/>
+    <path d="M515 540 C532 538 548 545 558 560" stroke="#00e5d4" stroke-width="1.5" opacity="0.4"/>
+    <path d="M230 680 C215 675 200 685 195 700" stroke="#00e5d4" stroke-width="1.5" opacity="0.35"/>
+    <path d="M570 680 C585 675 600 685 605 700" stroke="#00e5d4" stroke-width="1.5" opacity="0.35"/>
+  </g>
+
+  <!-- 前景装饰音符 -->
+  <g filter="url(#softGlow)">
+    <text x="520" y="320" font-size="35" fill="#00e5d4" opacity="0.5" font-family="serif" transform="rotate(15 520 320)">♪</text>
+    <text x="260" y="450" font-size="28" fill="#00e5d4" opacity="0.4" font-family="serif" transform="rotate(-10 260 450)">♫</text>
+    <text x="550" y="550" font-size="25" fill="#ff6b9d" opacity="0.35" font-family="serif" transform="rotate(20 550 550)">♪</text>
+    <text x="230" y="800" font-size="30" fill="#00e5d4" opacity="0.3" font-family="serif">♩</text>
+    <text x="560" y="800" font-size="22" fill="#ff6b9d" opacity="0.3" font-family="serif">♬</text>
+  </g>
+
+  <!-- 地面反光 -->
+  <ellipse cx="400" cy="920" rx="200" ry="20" fill="#00e5d4" opacity="0.08"/>
+  <ellipse cx="400" cy="915" rx="120" ry="10" fill="#00e5d4" opacity="0.05"/>
+
+  <!-- "01" 标志性纹样（裙摆右下方） -->
+  <text x="440" y="720" font-size="32" fill="#00ffe8" opacity="0.15" font-family="sans-serif" font-weight="bold" transform="rotate(5 440 720)">01</text>
+  <text x="440" y="718" font-size="32" fill="#00ffe8" opacity="0.08" font-family="sans-serif" font-weight="bold" transform="rotate(5 440 718)">01</text>
+
+  <!-- 飘带/丝带漂浮 -->
+  <g opacity="0.7">
+    <path d="M300 380 C280 370 260 365 240 370 C220 375 205 385 195 400 C190 410 192 418 198 420 C204 422 212 416 218 405 C224 394 230 382 240 375 C250 368 265 365 280 368 C295 371 305 378 300 380 Z" fill="#ff6b9d"/>
+    <path d="M300 380 C285 390 270 405 260 425 C250 445 248 460 250 470 C252 476 258 476 262 470 C266 464 268 452 272 438 C276 424 282 412 290 402 C298 392 305 386 300 380 Z" fill="#ff4477" opacity="0.8"/>
+  </g>
+  <g opacity="0.5">
+    <path d="M500 390 C520 380 540 372 555 370 C570 368 580 375 585 382 C588 388 585 392 578 390 C571 388 558 384 545 385 C532 386 518 392 508 398 C500 402 498 395 500 390 Z" fill="#ff6b9d"/>
+  </g>
+
+  <!-- 麦克风支架（腿部旁） -->
+  <g opacity="0.3">
+    <line x1="510" y1="600" x2="540" y2="890" stroke="#00e5d4" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="540" y1="890" x2="560" y2="900" stroke="#00e5d4" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="508" cy="595" r="8" fill="none" stroke="#00e5d4" stroke-width="1.5"/>
+    <circle cx="508" cy="595" r="4" fill="#00e5d4" opacity="0.3"/>
+  </g>
+</svg>

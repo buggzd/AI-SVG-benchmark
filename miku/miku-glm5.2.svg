@@ -1,0 +1,481 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <!-- 背景渐变 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a2e"/>
+      <stop offset="50%" stop-color="#1a1a4e"/>
+      <stop offset="100%" stop-color="#0d0d35"/>
+    </linearGradient>
+
+    <!-- 初音未来标志性蓝绿色渐变 -->
+    <linearGradient id="mikuTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4c4"/>
+      <stop offset="50%" stop-color="#00b8a8"/>
+      <stop offset="100%" stop-color="#009a8a"/>
+    </linearGradient>
+
+    <linearGradient id="mikuTealLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#33e0d0"/>
+      <stop offset="100%" stop-color="#00c4b4"/>
+    </linearGradient>
+
+    <linearGradient id="mikuTealDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#008878"/>
+      <stop offset="100%" stop-color="#006658"/>
+    </linearGradient>
+
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4c4"/>
+      <stop offset="40%" stop-color="#00b8a8"/>
+      <stop offset="100%" stop-color="#007a6a"/>
+    </linearGradient>
+
+    <linearGradient id="hairHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e8d8" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#00d4c4" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#00b8a8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b9d"/>
+      <stop offset="100%" stop-color="#ee3b7b"/>
+    </linearGradient>
+
+    <linearGradient id="bgGlow" x1="50%" y1="50%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00d4c4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#00d4c4" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bgGlow2" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b9d" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ff6b9d" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="skirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a3e"/>
+      <stop offset="100%" stop-color="#0d0d25"/>
+    </linearGradient>
+
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2a5e"/>
+      <stop offset="100%" stop-color="#1a1a3e"/>
+    </linearGradient>
+
+    <linearGradient id="hairStrand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e8d8"/>
+      <stop offset="100%" stop-color="#00a090"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="600" height="800" fill="url(#bgGrad)"/>
+
+  <!-- 背景光晕 -->
+  <circle cx="300" cy="400" r="280" fill="url(#bgGlow)"/>
+  <circle cx="300" cy="500" r="200" fill="url(#bgGlow2)"/>
+
+  <!-- 装饰性音符 -->
+  <g opacity="0.15" fill="#00d4c4">
+    <text x="80" y="180" font-family="serif" font-size="40">♪</text>
+    <text x="460" y="140" font-family="serif" font-size="30">♫</text>
+    <text x="120" y="650" font-family="serif" font-size="35">♩</text>
+    <text x="450" y="700" font-family="serif" font-size="28">♪</text>
+    <text x="500" y="200" font-family="serif" font-size="22">♫</text>
+    <text x="70" y="400" font-family="serif" font-size="25">♪</text>
+  </g>
+
+  <!-- 装饰性圆点 -->
+  <g opacity="0.08" fill="#00d4c4">
+    <circle cx="100" cy="250" r="3"/>
+    <circle cx="520" cy="300" r="2"/>
+    <circle cx="150" cy="550" r="2.5"/>
+    <circle cx="480" cy="600" r="2"/>
+    <circle cx="200" cy="150" r="2"/>
+    <circle cx="420" cy="180" r="1.5"/>
+    <circle cx="90" cy="500" r="2"/>
+    <circle cx="530" cy="450" r="2.5"/>
+  </g>
+
+  <!-- ===== 初音未来剪影 ===== -->
+  <g transform="translate(300, 400)">
+
+    <!-- === 头发 - 左侧长马尾 === -->
+    <path d="
+      M -15,-180
+      C -30,-190 -60,-195 -80,-185
+      C -110,-170 -130,-150 -140,-120
+      C -150,-90 -155,-50 -150,0
+      C -145,50 -140,100 -135,150
+      C -130,200 -125,250 -120,280
+      C -115,310 -108,330 -100,340
+      C -90,350 -80,340 -75,320
+      C -70,300 -65,260 -60,220
+      C -55,180 -50,140 -48,100
+      C -45,60 -40,20 -30,-10
+      C -20,-40 -10,-60 -5,-80
+      Z
+    " fill="url(#hairGrad)" opacity="0.9"/>
+
+    <!-- 左侧发束 - 内层高光 -->
+    <path d="
+      M -15,-180
+      C -25,-188 -50,-192 -70,-182
+      C -95,-168 -115,-148 -125,-118
+      C -135,-88 -140,-48 -135,0
+      C -130,48 -125,90 -120,130
+      C -115,170 -110,210 -105,240
+      C -100,260 -95,270 -90,275
+      C -85,278 -80,270 -78,250
+      C -75,230 -72,190 -70,150
+      C -68,110 -65,70 -60,30
+      C -55,-10 -48,-40 -38,-65
+      C -28,-90 -18,-110 -10,-130
+      Z
+    " fill="url(#hairHighlight)" opacity="0.4"/>
+
+    <!-- 左侧发束 - 内层 -->
+    <path d="
+      M -10,-175
+      C -20,-182 -40,-185 -55,-178
+      C -75,-168 -90,-150 -98,-125
+      C -106,-100 -110,-70 -108,-40
+      C -106,-10 -100,20 -95,50
+      C -90,80 -85,110 -82,140
+      C -80,160 -78,175 -75,185
+      C -72,192 -68,190 -65,180
+      C -62,170 -58,145 -55,120
+      C -52,95 -48,65 -42,35
+      C -36,5 -28,-25 -20,-50
+      C -12,-75 -8,-100 -6,-120
+      Z
+    " fill="url(#mikuTealLight)" opacity="0.5"/>
+
+    <!-- === 头发 - 右侧长马尾 === -->
+    <path d="
+      M 15,-180
+      C 30,-190 60,-195 80,-185
+      C 110,-170 130,-150 140,-120
+      C 150,-90 155,-50 150,0
+      C 145,50 140,100 135,150
+      C 130,200 125,250 120,280
+      C 115,310 108,330 100,340
+      C 90,350 80,340 75,320
+      C 70,300 65,260 60,220
+      C 55,180 50,140 48,100
+      C 45,60 40,20 30,-10
+      C 20,-40 10,-60 5,-80
+      Z
+    " fill="url(#hairGrad)" opacity="0.9"/>
+
+    <!-- 右侧发束 - 内层高光 -->
+    <path d="
+      M 15,-180
+      C 25,-188 50,-192 70,-182
+      C 95,-168 115,-148 125,-118
+      C 135,-88 140,-48 135,0
+      C 130,48 125,90 120,130
+      C 115,170 110,210 105,240
+      C 100,260 95,270 90,275
+      C 85,278 80,270 78,250
+      C 75,230 72,190 70,150
+      C 68,110 65,70 60,30
+      C 55,-10 48,-40 38,-65
+      C 28,-90 18,-110 10,-130
+      Z
+    " fill="url(#hairHighlight)" opacity="0.4"/>
+
+    <!-- 右侧发束 - 内层 -->
+    <path d="
+      M 10,-175
+      C 20,-182 40,-185 55,-178
+      C 75,-168 90,-150 98,-125
+      C 106,-100 110,-70 108,-40
+      C 106,-10 100,20 95,50
+      C 90,80 85,110 82,140
+      C 80,160 78,175 75,185
+      C 72,192 68,190 65,180
+      C 62,170 58,145 55,120
+      C 52,95 48,65 42,35
+      C 36,5 28,-25 20,-50
+      C 12,-75 8,-100 5,-120
+      Z
+    " fill="url(#mikuTealLight)" opacity="0.5"/>
+
+    <!-- === 头部 === -->
+    <ellipse cx="0" cy="-155" rx="48" ry="42" fill="url(#mikuTeal)"/>
+
+    <!-- 刘海 -->
+    <path d="
+      M -45,-165
+      C -40,-185 -30,-195 -15,-198
+      C -5,-200 5,-200 15,-198
+      C 30,-195 40,-185 45,-165
+      C 40,-170 30,-175 20,-178
+      C 10,-180 0,-180 -10,-178
+      C -20,-175 -30,-170 -35,-165
+      Z
+    " fill="url(#mikuTealDark)"/>
+
+    <!-- 刘海 - 左侧 -->
+    <path d="
+      M -40,-165
+      C -45,-175 -38,-188 -25,-193
+      C -15,-196 -5,-195 0,-192
+      C -5,-190 -15,-188 -22,-183
+      C -30,-178 -36,-172 -38,-165
+      Z
+    " fill="url(#mikuTealLight)" opacity="0.6"/>
+
+    <!-- 刘海 - 右侧 -->
+    <path d="
+      M 40,-165
+      C 45,-175 38,-188 25,-193
+      C 15,-196 5,-195 0,-192
+      C 5,-190 15,-188 22,-183
+      C 30,-178 36,-172 38,-165
+      Z
+    " fill="url(#mikuTealLight)" opacity="0.6"/>
+
+    <!-- 刘海 - 中间短刘海 -->
+    <path d="
+      M -8,-195
+      C -12,-200 -8,-205 0,-207
+      C 8,-205 12,-200 8,-195
+      C 5,-198 -5,-198 -8,-195
+      Z
+    " fill="url(#mikuTealLight)" opacity="0.7"/>
+
+    <!-- === 头部（无五官）=== -->
+    <ellipse cx="0" cy="-155" rx="42" ry="38" fill="url(#mikuTeal)"/>
+
+    <!-- 头部高光 -->
+    <ellipse cx="-12" cy="-165" rx="12" ry="8" fill="#33e0d0" opacity="0.3"/>
+
+    <!-- === 脖子 === -->
+    <rect x="-10" y="-118" width="20" height="20" rx="5" fill="url(#mikuTealDark)"/>
+
+    <!-- === 身体/上衣 === -->
+    <path d="
+      M -25,-100
+      C -30,-95 -35,-85 -38,-70
+      C -40,-55 -40,-40 -38,-25
+      C -36,-10 -32,5 -28,15
+      C -24,25 -20,30 -15,32
+      L -10,32
+      C -8,28 -5,20 -3,10
+      C -1,0 0,-10 0,-20
+      C 0,-10 1,0 3,10
+      C 5,20 8,28 10,32
+      L 15,32
+      C 20,30 24,25 28,15
+      C 32,5 36,-10 38,-25
+      C 40,-40 40,-55 38,-70
+      C 35,-85 30,-95 25,-100
+      Z
+    " fill="url(#bodyGrad)"/>
+
+    <!-- 上衣装饰线 -->
+    <path d="
+      M -20,-85
+      C -15,-90 -5,-92 0,-90
+      C 5,-92 15,-90 20,-85
+    " fill="none" stroke="#00d4c4" stroke-width="1.5" opacity="0.5"/>
+
+    <!-- 领口装饰 -->
+    <path d="
+      M -8,-100 L 0,-112 L 8,-100
+    " fill="none" stroke="#00d4c4" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- === 领带 === -->
+    <path d="
+      M -4,-100 L 0,-95 L 4,-100
+      L 3,-80 L 0,-75 L -3,-80 Z
+    " fill="url(#mikuTealLight)" opacity="0.7"/>
+
+    <!-- === 裙子 === -->
+    <path d="
+      M -15,32
+      C -20,35 -30,45 -40,60
+      C -50,75 -55,90 -58,105
+      C -60,115 -58,125 -52,130
+      C -45,135 -35,132 -28,125
+      C -22,118 -18,108 -15,95
+      C -12,82 -10,70 -8,60
+      C -6,50 -5,42 -5,35
+      L 0,32
+      L 5,35
+      C 5,42 6,50 8,60
+      C 10,70 12,82 15,95
+      C 18,108 22,118 28,125
+      C 35,132 45,135 52,130
+      C 58,125 60,115 58,105
+      C 55,90 50,75 40,60
+      C 30,45 20,35 15,32
+      Z
+    " fill="url(#skirtGrad)"/>
+
+    <!-- 裙子下摆装饰线 -->
+    <path d="
+      M -52,130
+      C -45,138 -30,140 -15,135
+      C -5,132 0,130 0,130
+      C 0,130 5,132 15,135
+      C 30,140 45,138 52,130
+    " fill="none" stroke="#00d4c4" stroke-width="1.2" opacity="0.4"/>
+
+    <!-- === 左臂 === -->
+    <path d="
+      M -35,-70
+      C -45,-60 -55,-45 -60,-30
+      C -65,-15 -68,0 -65,10
+      C -62,20 -55,25 -48,22
+      C -42,19 -38,10 -35,0
+      C -32,-10 -30,-25 -28,-40
+    " fill="url(#bodyGrad)"/>
+
+    <!-- 左手 -->
+    <ellipse cx="-48" cy="22" rx="6" ry="5" fill="#1a1a3e"/>
+
+    <!-- === 右臂（抬起，优雅姿势）=== -->
+    <path d="
+      M 35,-70
+      C 45,-65 55,-55 62,-42
+      C 68,-30 72,-18 70,-8
+      C 68,2 62,8 55,6
+      C 48,4 42,-4 38,-15
+      C 34,-26 32,-40 30,-55
+    " fill="url(#bodyGrad)"/>
+
+    <!-- 右手 -->
+    <ellipse cx="70" cy="-8" rx="6" ry="5" fill="#1a1a3e"/>
+
+    <!-- === 腿部 === -->
+    <path d="
+      M -8,130
+      C -10,145 -12,160 -12,175
+      C -12,190 -10,200 -8,205
+      L -4,205
+      C -3,200 -2,190 -2,175
+      C -2,160 -3,145 -4,130
+      Z
+    " fill="#1a1a3e"/>
+
+    <path d="
+      M 4,130
+      C 3,145 2,160 2,175
+      C 2,190 3,200 5,205
+      L 8,205
+      C 10,200 12,190 12,175
+      C 12,160 10,145 8,130
+      Z
+    " fill="#1a1a3e"/>
+
+    <!-- 鞋子 -->
+    <ellipse cx="-6" cy="207" rx="10" ry="4" fill="#00d4c4"/>
+    <ellipse cx="6" cy="207" rx="10" ry="4" fill="#00d4c4"/>
+
+    <!-- === 飘动的发丝细节 === -->
+    <path d="
+      M -30,-170
+      C -50,-160 -70,-140 -80,-110
+      C -90,-80 -95,-45 -90,-10
+      C -85,25 -80,55 -75,80
+    " fill="none" stroke="url(#hairStrand)" stroke-width="2" opacity="0.4"/>
+
+    <path d="
+      M -20,-175
+      C -40,-165 -60,-145 -72,-115
+      C -84,-85 -90,-50 -88,-15
+      C -86,20 -82,50 -78,75
+    " fill="none" stroke="#00e8d8" stroke-width="1.5" opacity="0.3"/>
+
+    <path d="
+      M 30,-170
+      C 50,-160 70,-140 82,-110
+      C 94,-80 100,-45 98,-10
+      C 96,25 92,55 88,80
+    " fill="none" stroke="url(#hairStrand)" stroke-width="2" opacity="0.4"/>
+
+    <path d="
+      M 20,-175
+      C 40,-165 60,-145 72,-115
+      C 84,-85 90,-50 88,-15
+      C 86,20 82,50 78,75
+    " fill="none" stroke="#00e8d8" stroke-width="1.5" opacity="0.3"/>
+
+    <!-- === 发饰（耳机）=== -->
+    <ellipse cx="-48" cy="-160" rx="8" ry="6" fill="none" stroke="#00d4c4" stroke-width="2.5" opacity="0.8"/>
+    <rect x="-52" y="-158" width="4" height="12" rx="2" fill="#00d4c4" opacity="0.6"/>
+
+    <ellipse cx="48" cy="-160" rx="8" ry="6" fill="none" stroke="#00d4c4" stroke-width="2.5" opacity="0.8"/>
+    <rect x="48" y="-158" width="4" height="12" rx="2" fill="#00d4c4" opacity="0.6"/>
+
+    <!-- 耳机线 -->
+    <path d="
+      M -48,-154
+      C -40,-148 -30,-145 -20,-145
+      C -10,-145 0,-148 0,-150
+      C 0,-148 10,-145 20,-145
+      C 30,-145 40,-148 48,-154
+    " fill="none" stroke="#00d4c4" stroke-width="1.2" opacity="0.4"/>
+
+    <!-- === 飘动效果 - 发梢 === -->
+    <path d="
+      M -100,340
+      C -110,345 -120,348 -125,345
+      C -130,342 -128,335 -120,330
+      C -112,325 -105,328 -100,340
+      Z
+    " fill="url(#mikuTealDark)" opacity="0.6"/>
+
+    <path d="
+      M -95,335
+      C -108,342 -118,340 -120,335
+      C -122,330 -115,325 -108,325
+      C -100,325 -96,330 -95,335
+      Z
+    " fill="url(#mikuTealLight)" opacity="0.3"/>
+
+    <path d="
+      M 100,340
+      C 110,345 120,348 125,345
+      C 130,342 128,335 120,330
+      C 112,325 105,328 100,340
+      Z
+    " fill="url(#mikuTealDark)" opacity="0.6"/>
+
+    <path d="
+      M 95,335
+      C 108,342 118,340 120,335
+      C 122,330 115,325 108,325
+      C 100,325 96,330 95,335
+      Z
+    " fill="url(#mikuTealLight)" opacity="0.3"/>
+
+    <!-- === 飘动音符 === -->
+    <g filter="url(#glow)">
+      <text x="-160" y="-100" font-family="serif" font-size="24" fill="#00d4c4" opacity="0.5">♪</text>
+      <text x="130" y="-80" font-family="serif" font-size="20" fill="#00d4c4" opacity="0.4">♫</text>
+      <text x="-140" y="50" font-family="serif" font-size="18" fill="#00d4c4" opacity="0.35">♩</text>
+      <text x="120" y="60" font-family="serif" font-size="22" fill="#00d4c4" opacity="0.3">♪</text>
+    </g>
+
+    <!-- === 底部光效 === -->
+    <ellipse cx="0" cy="220" rx="80" ry="8" fill="#00d4c4" opacity="0.08"/>
+    <ellipse cx="0" cy="220" rx="50" ry="4" fill="#00d4c4" opacity="0.12"/>
+    <ellipse cx="0" cy="220" rx="25" ry="2" fill="#00d4c4" opacity="0.2"/>
+
+  </g>
+
+  <!-- 底部文字 -->
+  <text x="300" y="760" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#00d4c4" opacity="0.3" letter-spacing="6">HATSUNE MIKU</text>
+
+</svg>

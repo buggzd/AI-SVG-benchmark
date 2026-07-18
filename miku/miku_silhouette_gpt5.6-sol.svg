@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">初音未来平面剪影海报</title>
+  <desc id="desc">无五官的初音未来剪影，长双马尾随舞蹈动作舒展，青绿色、黑色与珊瑚红构成平面设计画面。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f4ee"/>
+      <stop offset="1" stop-color="#e8f2ef"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#45ead4"/>
+      <stop offset="1" stop-color="#00a89b"/>
+    </linearGradient>
+    <linearGradient id="hairDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13cabb"/>
+      <stop offset="1" stop-color="#007d7a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#102d31" flood-opacity=".22"/>
+    </filter>
+    <clipPath id="posterClip">
+      <rect x="48" y="48" width="1104" height="1104" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Poster field -->
+  <rect width="1200" height="1200" fill="#10272b"/>
+  <rect x="48" y="48" width="1104" height="1104" rx="24" fill="url(#bg)"/>
+  <g clip-path="url(#posterClip)">
+    <circle cx="612" cy="583" r="408" fill="#14343a"/>
+    <circle cx="612" cy="583" r="342" fill="none" stroke="#f7f4ee" stroke-opacity=".13" stroke-width="2"/>
+    <circle cx="612" cy="583" r="272" fill="none" stroke="#f7f4ee" stroke-opacity=".08" stroke-width="2"/>
+    <path d="M80 878C259 816 362 844 505 947S812 1092 1136 966" fill="none" stroke="#ff625f" stroke-width="28" stroke-linecap="round"/>
+    <path d="M74 914C269 848 371 887 492 975S798 1132 1137 1004" fill="none" stroke="#25d6c5" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Graphic rhythm -->
+    <g fill="#ff625f">
+      <circle cx="200" cy="250" r="17"/>
+      <circle cx="1015" cy="341" r="11"/>
+      <circle cx="936" cy="189" r="7"/>
+      <circle cx="236" cy="752" r="9"/>
+    </g>
+    <g fill="none" stroke="#25d6c5" stroke-width="7" stroke-linecap="round">
+      <path d="M162 315v-76l63-17v72"/>
+      <path d="M162 266l63-17"/>
+      <circle cx="147" cy="320" r="17" fill="#25d6c5" stroke="none"/>
+      <circle cx="210" cy="298" r="17" fill="#25d6c5" stroke="none"/>
+      <path d="M1016 714v-71l54-15v67"/>
+      <circle cx="1002" cy="718" r="15" fill="#25d6c5" stroke="none"/>
+      <circle cx="1056" cy="699" r="15" fill="#25d6c5" stroke="none"/>
+    </g>
+    <g stroke="#f7f4ee" stroke-width="5" stroke-linecap="round" opacity=".55">
+      <path d="M172 419h76"/><path d="M190 444h44"/>
+      <path d="M975 826h77"/><path d="M992 851h43"/>
+    </g>
+
+    <!-- Flowing rear twin-tail -->
+    <g filter="url(#shadow)">
+      <path d="M522 393C412 316 282 299 205 358c-79 61-81 173-153 220 88-12 133-60 179-108-41 81-105 144-180 181 143-12 219-91 269-184-20 92-69 165-135 222 151-44 259-143 376-249z" fill="url(#hairDark)"/>
+      <path d="M493 410C398 357 299 350 229 395c-48 31-75 82-110 125 75-35 117-91 175-108-30 50-69 91-116 128 92-32 154-84 217-143 36-7 68-2 98 13z" fill="#37e0cc" opacity=".72"/>
+      <path d="M507 393c-33-33-56-69-44-99 11-27 43-38 83-20l6 117z" fill="#0c8e89"/>
+      <rect x="452" y="300" width="111" height="40" rx="7" transform="rotate(23 452 300)" fill="#ff625f"/>
+    </g>
+
+    <!-- Far arm, reaching upward -->
+    <g filter="url(#shadow)">
+      <path d="M550 473c-48-18-87-56-115-112l34-20c37 47 78 72 125 84z" fill="#101f25"/>
+      <path d="M435 361c-25-38-45-81-52-121-3-18 8-34 23-37 17-3 31 9 34 26 6 36 19 73 41 112z" fill="#f2d9ca"/>
+      <path d="M380 247l-12-56 18-52 14 49 4-59 17 58 14-48 4 63-2 27c-5 24-45 33-57 18z" fill="#f2d9ca"/>
+      <path d="M438 365l-44 22c-19-32-32-68-40-104l61-18c6 34 14 66 23 100z" fill="#111c22"/>
+      <path d="M361 291l60-18" stroke="#25d6c5" stroke-width="8"/>
+      <g stroke="#25d6c5" stroke-width="5"><path d="M371 306l9 36"/><path d="M387 301l9 35"/><path d="M403 296l9 32"/></g>
+    </g>
+
+    <!-- Torso and skirt silhouette -->
+    <g filter="url(#shadow)">
+      <path d="M542 438c57-31 124-20 166 27 22 59 25 125 6 190-53 35-132 38-193 1-16-75-9-149 21-218z" fill="#17252b"/>
+      <path d="M550 446c28 35 52 47 77 52 29-10 53-27 72-51l-20-29-51 35-49-32z" fill="#eef4ed"/>
+      <path d="M604 478l26 4 23-20 17 20-25 25 23 119-41 41-29-43 20-117-29-25 16-21z" fill="#25d6c5"/>
+      <path d="M535 627c-28 30-67 66-104 98 55 4 94 1 127-8-29 29-57 49-88 67 63 1 115-11 157-35 48 20 99 27 164 19-35-19-64-40-86-65 40 12 81 13 125 5-48-30-87-59-113-88-54 24-123 29-182 7z" fill="#111d23"/>
+      <path d="M500 687c74 23 159 17 249-16" fill="none" stroke="#25d6c5" stroke-width="15"/>
+      <path d="M519 712c66 21 145 17 226-13" fill="none" stroke="#f7f4ee" stroke-opacity=".55" stroke-width="4"/>
+      <path d="M549 445l-33 25 28 25-18 19 35 29 18-122z" fill="#f4f1e9"/>
+      <path d="M699 447l28 24-25 26 18 18-34 27-16-121z" fill="#f4f1e9"/>
+    </g>
+
+    <!-- Head, blank face and hair cap -->
+    <g filter="url(#shadow)">
+      <path d="M548 284c37-67 146-72 192-13 25 32 25 87 4 124-27 50-83 69-136 44-50-23-82-103-60-155z" fill="url(#hair)"/>
+      <path d="M579 309c17-31 50-48 87-44 42 5 70 42 68 83-2 51-36 91-81 94-49 3-84-34-86-83-1-20 3-36 12-50z" fill="#f2d9ca"/>
+      <!-- Fringe framing the featureless face -->
+      <path d="M552 315c4-64 65-97 119-85 54 11 82 52 80 101-28-21-51-45-65-73-7 42-33 70-78 86 13-20 17-38 14-57-17 29-41 48-71 60z" fill="url(#hair)"/>
+      <path d="M571 393c10 31 40 52 73 51 36-1 63-23 75-56-9 58-38 86-80 87-39 0-65-28-68-82z" fill="#008c84"/>
+      <path d="M544 300c-27 4-48 24-55 54l19 19 17-23 19 10 19-64z" fill="#006f70"/>
+      <rect x="484" y="315" width="84" height="39" rx="7" transform="rotate(-14 484 315)" fill="#ff625f"/>
+    </g>
+
+    <!-- Front twin-tail, sweeping right -->
+    <g filter="url(#shadow)">
+      <path d="M725 325c88-48 193-42 265 7 85 58 110 160 180 203-80-2-137-36-189-83 53 88 119 144 183 172-129 6-228-57-292-144 35 96 95 168 174 221-167-35-261-143-342-299z" fill="url(#hair)"/>
+      <path d="M752 359c82-22 157-10 213 31 45 33 74 78 116 114-73-25-124-73-181-83 42 44 84 79 137 108-107-18-183-65-261-116z" fill="#69f0dc" opacity=".55"/>
+      <path d="M720 326c29-36 47-74 30-102-15-25-49-31-85-9l12 118z" fill="#087f7b"/>
+      <rect x="696" y="251" width="112" height="40" rx="7" transform="rotate(-20 696 251)" fill="#ff625f"/>
+    </g>
+
+    <!-- Front arm, sweeping outward -->
+    <g filter="url(#shadow)">
+      <path d="M702 485c65 8 126 41 181 91l-28 41c-63-32-122-53-178-54z" fill="#17252b"/>
+      <path d="M850 576c39 20 77 30 116 31 19 1 32 14 31 30-1 17-15 28-33 27-43-3-85-12-126-27z" fill="#f2d9ca"/>
+      <path d="M960 607l59-2 46 29-51 1 56 20-61-1 42 27-62-16-25-2c-24-3-28-45-4-56z" fill="#f2d9ca"/>
+      <path d="M845 570l37 30-25 63c-34-10-66-22-98-38l28-58c21 10 39 18 58 23z" fill="#111c22"/>
+      <path d="M771 600l98 41" stroke="#25d6c5" stroke-width="8"/>
+      <g stroke="#25d6c5" stroke-width="5"><path d="M805 588l-15 35"/><path d="M822 596l-15 34"/><path d="M839 603l-15 34"/></g>
+    </g>
+
+    <!-- Legs: one grounded, one kicked back -->
+    <g filter="url(#shadow)">
+      <path d="M575 744c33 4 62 4 88-1 3 78-4 161-18 246l-66-3c-4-84-5-165-4-242z" fill="#26373d"/>
+      <path d="M579 971l68 3c-1 42 3 82 14 121l-89 1c5-43 7-84 7-125z" fill="#17252b"/>
+      <path d="M572 1096c-29 9-55 17-78 33-12 8-8 25 7 27 46 7 101 5 157-2 14-2 18-17 10-29l-18-29z" fill="#25d6c5" transform="translate(0 -28)"/>
+      <path d="M653 742c31-8 59-18 84-33 34 55 67 105 105 149l-49 42c-56-47-103-100-140-158z" fill="#26373d"/>
+      <path d="M786 892l54-44c27 29 58 57 94 83l-66 60c-32-36-59-69-82-99z" fill="#17252b"/>
+      <path d="M867 979c-15 29-26 55-29 84-1 14 15 22 26 13 37-28 73-69 106-115 8-11 0-24-13-27l-34-8z" fill="#25d6c5"/>
+      <path d="M577 957l70 3" stroke="#25d6c5" stroke-width="9"/>
+      <path d="M779 880l53-43" stroke="#25d6c5" stroke-width="9"/>
+    </g>
+
+    <!-- Foreground accents -->
+    <path d="M290 1034h179" stroke="#14343a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M322 1062h102" stroke="#ff625f" stroke-width="10" stroke-linecap="round"/>
+    <text x="94" y="1100" fill="#14343a" font-family="Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="0">MIKU / 01</text>
+    <text x="1094" y="112" fill="#14343a" font-family="Arial, sans-serif" font-size="22" text-anchor="end" letter-spacing="0">SOUND IN MOTION</text>
+  </g>
+
+  <!-- Outer registration details -->
+  <g fill="#25d6c5">
+    <rect x="20" y="112" width="8" height="80"/>
+    <rect x="1172" y="1008" width="8" height="80"/>
+  </g>
+</svg>
