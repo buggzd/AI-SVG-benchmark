@@ -36,6 +36,8 @@
     :focus-visible{outline:2px solid var(--acid);outline-offset:4px}
 
     .grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.045;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .latent-field{position:fixed;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;opacity:.34;mix-blend-mode:screen;filter:blur(.15px) saturate(1.18);mask-image:radial-gradient(circle at 50% 38%,#000 0 26%,rgba(0,0,0,.72) 50%,transparent 86%);transition:opacity .45s ease}
+    .phase-vignette{position:fixed;inset:-18%;z-index:1;pointer-events:none;opacity:.42;mix-blend-mode:soft-light;background:conic-gradient(from 120deg at 62% 42%,transparent 0 12%,rgba(49,215,197,.2) 18%,transparent 28%,rgba(223,255,67,.16) 44%,transparent 56%,rgba(255,100,95,.13) 72%,transparent 86%);filter:blur(42px);animation:phaseBreath 19s cubic-bezier(.45,0,.2,1) infinite alternate}
     .scroll-progress{position:fixed;z-index:140;top:0;left:0;width:0;height:2px;background:var(--acid);box-shadow:0 0 18px rgba(223,255,67,.5)}
     .intro{position:fixed;z-index:300;inset:0;display:grid;place-items:center;pointer-events:none}
     .intro::before,.intro::after{content:"";position:absolute;top:0;width:50.2%;height:100%;background:#07090a;transition:transform 1.05s cubic-bezier(.76,0,.24,1)}
@@ -60,8 +62,8 @@
     .nav__status i{width:7px;height:7px;background:var(--acid);border-radius:50%;box-shadow:0 0 0 5px rgba(223,255,67,.1);animation:pulse 2.4s ease-in-out infinite}
 
     .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(380px,.96fr);overflow:hidden;isolation:isolate;background:var(--ink)}
-    .hero::before{content:"";position:absolute;z-index:-2;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.35) 64%,transparent)}
-    .hero::after{content:"";position:absolute;z-index:-1;width:54vw;height:54vw;left:-20vw;bottom:-38vw;border:1px solid rgba(49,215,197,.38);border-radius:50%;box-shadow:0 0 0 8vw rgba(49,215,197,.025),0 0 0 16vw rgba(49,215,197,.018)}
+    .hero::before{content:"";position:absolute;z-index:-2;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.35) 64%,transparent);animation:gridDrift 26s linear infinite}
+    .hero::after{content:"";position:absolute;z-index:-1;width:54vw;height:54vw;left:-20vw;bottom:-38vw;border:1px solid rgba(49,215,197,.38);border-radius:50%;box-shadow:0 0 0 8vw rgba(49,215,197,.025),0 0 0 16vw rgba(49,215,197,.018);animation:haloBreath 14s cubic-bezier(.45,0,.2,1) infinite alternate}
     .hero__copy{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:138px 30px 42px;border-right:1px solid var(--line);will-change:transform}
     .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:auto;padding-bottom:70px;color:rgba(248,248,243,.68);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     .eyebrow::before{content:"";width:30px;height:2px;background:var(--acid)}
@@ -71,10 +73,11 @@
     .hero__cn strong{font-family:var(--serif);font-size:clamp(27px,3vw,48px);font-weight:400}
     .hero__cn p{max-width:255px;color:var(--muted);font-size:12px;line-height:1.7;text-align:right}
     .hero__visual{position:relative;display:grid;place-items:center;min-height:100svh;padding:100px clamp(28px,5vw,82px) 46px;background:radial-gradient(circle at 50% 42%,rgba(49,215,197,.16),transparent 48%),linear-gradient(145deg,#0d1114,#080a0c)}
+    .hero__visual .field-rift{position:absolute;inset:9% 6%;pointer-events:none;opacity:.46;mix-blend-mode:screen;background:repeating-conic-gradient(from 18deg at 50% 50%,rgba(49,215,197,.18) 0deg,transparent 2.2deg 7deg,rgba(223,255,67,.1) 8deg,transparent 11deg 18deg);filter:blur(.6px);mask-image:radial-gradient(ellipse at 50% 48%,#000 0 19%,rgba(0,0,0,.36) 42%,transparent 68%);animation:riftPhase 21s linear infinite}
     .hero__visual::before,.hero__visual::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
     .hero__visual::before{width:min(44vw,610px);height:min(44vw,610px);animation:orbit 28s linear infinite}
     .hero__visual::after{width:min(31vw,430px);height:min(31vw,430px);border-style:dashed;animation:orbit 20s linear infinite reverse}
-    .hero__frame{position:relative;z-index:1;width:min(100%,520px);aspect-ratio:1/1;display:grid;place-items:center;filter:drop-shadow(0 34px 55px rgba(0,0,0,.4));animation:frameIn 1.15s .15s cubic-bezier(.2,.8,.2,1) both;perspective:1200px}
+    .hero__frame{position:relative;z-index:1;width:min(100%,520px);aspect-ratio:1/1;display:grid;place-items:center;filter:drop-shadow(0 34px 55px rgba(0,0,0,.4));animation:frameIn 1.15s .15s cubic-bezier(.2,.8,.2,1) both,frameBreath 9s 1.3s cubic-bezier(.45,0,.2,1) infinite alternate;perspective:1200px}
     .hero__frame::before{content:"";position:absolute;inset:-12px;border:1px solid rgba(255,255,255,.2);clip-path:polygon(0 0,22% 0,22% 1px,78% 1px,78% 0,100% 0,100% 22%,calc(100% - 1px) 22%,calc(100% - 1px) 78%,100% 78%,100% 100%,78% 100%,78% calc(100% - 1px),22% calc(100% - 1px),22% 100%,0 100%,0 78%,1px 78%,1px 22%,0 22%)}
     .hero__media{width:100%;height:100%;will-change:transform;transform-style:preserve-3d}
     .hero__frame img{width:100%;height:100%;object-fit:contain;background:#eef0e9}
@@ -140,6 +143,7 @@
     .gallery.is-list .work__heading h3{font-size:clamp(30px,4vw,60px)}
 
     .interlude{position:relative;min-height:68svh;display:grid;place-items:center;overflow:hidden;background:var(--miku);color:var(--ink);isolation:isolate}
+    .interlude::after{content:"";position:absolute;inset:-40%;z-index:-1;background:repeating-radial-gradient(circle at 42% 48%,rgba(255,255,255,.34) 0 1px,transparent 1px 13px);mix-blend-mode:overlay;animation:interference 18s linear infinite;opacity:.38}
     .interlude::before{content:"01";position:absolute;z-index:-1;right:-.02em;bottom:-.28em;color:rgba(9,11,13,.1);font-family:var(--display);font-size:min(68vw,900px);line-height:1}
     .interlude__copy{width:min(1180px,calc(100% - 60px));display:grid;grid-template-columns:1fr 2.4fr;gap:44px;align-items:start}
     .interlude blockquote{font-family:var(--serif);font-size:clamp(43px,6.4vw,93px);font-weight:400;line-height:1.02;letter-spacing:-.04em}
@@ -199,6 +203,12 @@
     @keyframes bob{50%{transform:translateY(5px)}}
     @keyframes orbit{to{transform:rotate(360deg)}}
     @keyframes frameIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+    @keyframes frameBreath{from{filter:drop-shadow(0 34px 55px rgba(0,0,0,.4));transform:translate3d(0,0,0) scale(1)}to{filter:drop-shadow(0 42px 68px rgba(49,215,197,.12)) drop-shadow(0 28px 55px rgba(0,0,0,.46));transform:translate3d(0,-6px,0) scale(1.012)}}
+    @keyframes gridDrift{to{background-position:64px 128px,128px 64px}}
+    @keyframes haloBreath{from{opacity:.72;transform:scale(.96) translate3d(0,0,0)}to{opacity:1;transform:scale(1.08) translate3d(3vw,-1.5vw,0)}}
+    @keyframes phaseBreath{from{transform:translate3d(-2%,1%,0) rotate(-7deg) scale(.95);opacity:.22}to{transform:translate3d(2%,-1%,0) rotate(9deg) scale(1.08);opacity:.48}}
+    @keyframes riftPhase{to{transform:rotate(360deg) scale(1.08)}}
+    @keyframes interference{to{transform:translate3d(8%,4%,0) rotate(8deg)}}
     @keyframes introLine{to{width:100%}}
     @keyframes viewerSwap{from{opacity:0;transform:translate3d(28px,0,0) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 
@@ -231,11 +241,13 @@
       .footer__bottom{display:block}.footer__bottom a{display:inline-block;margin-top:30px}
     }
     @media(hover:none),(pointer:coarse){.cursor-aura{display:none}.work__figure{transform:none!important}.work__figure img{transform:none!important}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.intro{display:none}.cursor-aura{display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.intro{display:none}.cursor-aura,.latent-field,.phase-vignette{display:none}}
   </style>
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true"><span>MIKU / 01</span></div>
+  <canvas class="latent-field" id="latentField" aria-hidden="true"></canvas>
+  <div class="phase-vignette" aria-hidden="true"></div>
   <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -257,6 +269,7 @@
         </div>
       </div>
       <div class="hero__visual">
+        <div class="field-rift" aria-hidden="true"></div>
         <div class="hero__frame"><div class="hero__media" id="heroMedia"><img src="miku/miku_silhouette_gpt5.6-sol.svg" alt="初音未来平面剪影海报"></div></div>
         <p class="hero__tag"><b>Featured</b> MIKU / GPT-5.6 SOL</p>
         <p class="hero__edition">Edition<strong>01—08</strong></p>
@@ -376,6 +389,7 @@
     const intro = document.getElementById('intro');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const latentCanvas = document.getElementById('latentField');
     let introDismissed = false;
     const dismissIntro = () => {
       if(introDismissed) return;
@@ -393,6 +407,89 @@
     };
     addEventListener('scroll',updateScroll,{passive:true});
     updateScroll();
+
+    function initLatentField(){
+      if(reduceMotion || !latentCanvas){
+        if(latentCanvas) latentCanvas.remove();
+        return;
+      }
+      const context = latentCanvas.getContext('2d',{alpha:true});
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let then = 0;
+      const startedAt = performance.now();
+      const colors = [
+        [49,215,197],
+        [223,255,67],
+        [255,100,95],
+        [154,133,255]
+      ];
+      const resizeLatentField = () => {
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        width = innerWidth;
+        height = innerHeight;
+        latentCanvas.width = Math.floor(width*dpr);
+        latentCanvas.height = Math.floor(height*dpr);
+        latentCanvas.style.width = width+'px';
+        latentCanvas.style.height = height+'px';
+        context.setTransform(dpr,0,0,dpr,0,0);
+      };
+      const drawContour = (time, layer) => {
+        const color = colors[layer%colors.length];
+        const rows = Math.ceil(height/72)+4;
+        const offset = layer*.92;
+        context.beginPath();
+        for(let row=-2;row<rows;row++){
+          const baseY = row*72 + Math.sin(time*.17+row*.37+offset)*14 + layer*11;
+          for(let x=-80;x<=width+80;x+=24){
+            const y = baseY + Math.sin(x*.010 + time*.36 + offset)*18 + Math.sin((x+row*71)*.021 - time*.22)*7;
+            if(x===-80) context.moveTo(x,y);
+            else context.lineTo(x,y);
+          }
+        }
+        context.strokeStyle = 'rgba('+color[0]+','+color[1]+','+color[2]+','+(0.035+layer*.012)+')';
+        context.lineWidth = layer===0 ? .8 : .55;
+        context.stroke();
+      };
+      const drawOrbit = (time, layer) => {
+        const color = colors[(layer+1)%colors.length];
+        const cx = width*(.3 + layer*.18) + Math.sin(time*.11+layer)*width*.045;
+        const cy = height*(.24 + layer*.17) + Math.cos(time*.095+layer*.7)*height*.055;
+        context.save();
+        context.translate(cx,cy);
+        context.rotate(time*.035*(layer%2 ? -1 : 1) + layer);
+        context.beginPath();
+        context.ellipse(0,0,width*(.12+layer*.026),height*(.055+layer*.018),0,0,Math.PI*2);
+        context.strokeStyle = 'rgba('+color[0]+','+color[1]+','+color[2]+','+(0.075-layer*.006)+')';
+        context.lineWidth = .7;
+        context.stroke();
+        context.restore();
+      };
+      const drawLatentField = now => {
+        if(now-then < 33){
+          requestAnimationFrame(drawLatentField);
+          return;
+        }
+        then = now;
+        const time = (now-startedAt)/1000;
+        context.clearRect(0,0,width,height);
+        context.globalCompositeOperation = 'lighter';
+        const scrollPhase = Math.min(scrollY/Math.max(innerHeight,1),1.8);
+        context.save();
+        context.translate(Math.sin(time*.09)*8,Math.cos(time*.07)*7 + scrollPhase*10);
+        for(let layer=0;layer<4;layer++) drawContour(time,layer);
+        context.restore();
+        context.globalCompositeOperation = 'screen';
+        for(let layer=0;layer<5;layer++) drawOrbit(time,layer);
+        context.globalCompositeOperation = 'source-over';
+        requestAnimationFrame(drawLatentField);
+      };
+      resizeLatentField();
+      addEventListener('resize',resizeLatentField,{passive:true});
+      requestAnimationFrame(drawLatentField);
+    }
+    initLatentField();
 
     const aura = document.getElementById('cursorAura');
     const heroCopy = document.querySelector('.hero__copy');
